@@ -32,4 +32,4 @@ Press **F12** (or `Ctrl+Shift+I`) in Debug builds to open AwAUI DevTools.
      - Everything else unchanged
   4. Trailer: 128 zero bytes
 
-> Brightness (`100% / 75% / 50% / 25%`) and `LOOP` are controlled on the badge itself (`ENTER` cycles brightness; `UP` opens the menu). On hardware, `LOOP` will not run if any slot is set to `FREEZE`.
+> Brightness (`100% / 75% / 50% / 25%`) and `LOOP` are controlled on the badge itself (`ENTER` cycles brightness; `UP` opens the menu). Tested on hardware: `LOOP` displays `FREEZE` slots statically for about 3 seconds before advancing to the next slot.

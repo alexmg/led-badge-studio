@@ -1,8 +1,9 @@
 @using System.IO
+@using System.Text.Json
 @using System.Threading
 @using System.Threading.Tasks
 @using AwAUI.Platform
-<div class="@(Dark ? "dark" : "") flex h-full flex-col gap-4 bg-background p-5 text-foreground overflow-hidden">
+<div class="@(Dark ? "dark" : "") flex h-full flex-col gap-3 bg-background p-4 text-foreground overflow-hidden" @onkeydown="OnRootKeyDown">
     <!-- Top Header -->
     <div class="flex items-center justify-between gap-4">
         <div class="flex flex-col gap-0.5">
@@ -12,9 +13,9 @@
 
         <div class="flex items-center gap-2">
             <div class="w-52">
-                <Select Value="@SelectedPort" ValueChanged="OnPortChanged">
-                    <SelectTrigger>
-                        <SelectValue Placeholder="No COM ports found" />
+                <Select Value="@SelectedPort" ValueChanged="OnPortChanged" Disabled="@IsUploading">
+                    <SelectTrigger Disabled="@IsUploading">
+                        <SelectValue Placeholder="No COM ports — plug in badge" />
                     </SelectTrigger>
                     <SelectContent>
                         @foreach (var port in Ports)
@@ -24,22 +25,22 @@
                     </SelectContent>
                 </Select>
             </div>
-            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Icon" @onclick="RefreshPorts" Disabled="@IsUploading" aria-label="Refresh COM ports">
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Icon" @onclick="RefreshPorts" Disabled="@IsUploading" aria-label="Refresh COM ports" title="Refresh COM ports">
                 <Svg Document="@LucideIcons.RefreshCw" Class="btn-icon" />
             </Button>
-            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="OnLoadClicked" Disabled="@IsUploading">
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="OnLoadClicked" Disabled="@IsUploading" title="Load .json or legacy MESSAGE.TXT preset (Ctrl+O)">
                 <Svg Document="@LucideIcons.Folder" Class="btn-icon" /> Load
             </Button>
-            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="OnSaveClicked" Disabled="@IsUploading">Save</Button>
-            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Icon" @onclick="ToggleTheme" aria-label="Toggle theme">
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="OnSaveClicked" Disabled="@IsUploading" title="Save .json or legacy MESSAGE.TXT preset (Ctrl+S)">Save</Button>
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Icon" @onclick="ToggleTheme" aria-label="Toggle theme" title="@(Dark ? "Switch to light theme" : "Switch to dark theme")">
                 <Svg Document="@(Dark ? LucideIcons.Sun : LucideIcons.Moon)" Class="btn-icon" />
             </Button>
         </div>
     </div>
 
     <!-- Live 7x24 Blue LED Matrix Preview -->
-    <Card>
-        <CardContent Class="flex flex-col gap-3 py-4">
+    <Card Class="py-3">
+        <CardContent Class="flex flex-col gap-2.5 py-0">
             <div class="flex items-center justify-between gap-4">
                 <div class="flex items-center gap-2">
                     <Badge Variant="BadgeVariant.Outline">7×24 Preview</Badge>
@@ -50,21 +51,21 @@
                         <Switch Id="loop-preview" Size="SwitchSize.Sm" Checked="@LoopPreview" CheckedChanged="OnLoopPreviewChanged" />
                         <Label For="loop-preview" Class="text-xs">Loop active</Label>
                     </div>
-                    <ButtonGroup>
-                        <Button Variant="@(PreviewBrightness == 100 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Xs" @onclick="SetBright100">100%</Button>
-                        <Button Variant="@(PreviewBrightness == 75 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Xs" @onclick="SetBright75">75%</Button>
-                        <Button Variant="@(PreviewBrightness == 50 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Xs" @onclick="SetBright50">50%</Button>
-                        <Button Variant="@(PreviewBrightness == 25 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Xs" @onclick="SetBright25">25%</Button>
+                    <ButtonGroup role="radiogroup" aria-label="Preview brightness">
+                        <Button Variant="@(PreviewBrightness == 100 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Xs" aria-pressed="@(PreviewBrightness == 100)" @onclick="SetBright100">100%</Button>
+                        <Button Variant="@(PreviewBrightness == 75 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Xs" aria-pressed="@(PreviewBrightness == 75)" @onclick="SetBright75">75%</Button>
+                        <Button Variant="@(PreviewBrightness == 50 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Xs" aria-pressed="@(PreviewBrightness == 50)" @onclick="SetBright50">50%</Button>
+                        <Button Variant="@(PreviewBrightness == 25 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Xs" aria-pressed="@(PreviewBrightness == 25)" @onclick="SetBright25">25%</Button>
                     </ButtonGroup>
-                    <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Xs" @onclick="TogglePlaying">
+                    <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Xs" @onclick="TogglePlaying" title="Play or pause preview (Space)">
                         @(IsPlaying ? "Pause" : "Play")
                     </Button>
                 </div>
             </div>
 
             <div class="flex justify-center">
-                <div class="badge-bezel">
-                    <div class="badge-screen">
+                <div class="badge-bezel" role="img" aria-label="@PreviewCaption">
+                    <div class="badge-screen" aria-hidden="true">
                         @for (int r = 0; r < BadgeProtocol.DisplayRows; r++)
                         {
                             <div @key="r" class="led-row">
@@ -78,39 +79,61 @@
                     </div>
                 </div>
             </div>
+            <div class="flex justify-center">
+                <text class="text-xs text-muted-foreground">Brightness &amp; LOOP are controlled on the badge (ENTER: brightness · UP: menu).</text>
+            </div>
         </CardContent>
     </Card>
 
     <!-- Main Editor Grid -->
-    <div class="flex flex-1 gap-4 min-h-0">
+    <div class="flex flex-1 gap-3 min-h-0">
         <!-- Left: 8 Message Slots -->
-        <Card Class="w-80 flex flex-col min-h-0">
-            <CardHeader Class="pb-2">
-                <div class="flex items-center justify-between">
+        <Card Class="slot-list-panel flex flex-col min-h-0 gap-2 py-3">
+            <CardHeader Class="pb-1">
+                <div class="flex items-center justify-between gap-2">
                     <CardTitle Class="text-sm">Message Slots (1–8)</CardTitle>
-                    <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Xs" @onclick="ClearAllSlots" Disabled="@IsUploading">Clear all</Button>
+                    @if (ConfirmClearAll)
+                    {
+                        <div class="flex items-center gap-1">
+                            <Button Variant="ButtonVariant.Destructive" Size="ButtonSize.Xs" @onclick="ConfirmClearAllSlots" Disabled="@IsUploading">Confirm</Button>
+                            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Xs" @onclick="CancelClearAll" Disabled="@IsUploading">Cancel</Button>
+                        </div>
+                    }
+                    else
+                    {
+                        <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Xs" @onclick="RequestClearAllSlots" Disabled="@(IsUploading || ActiveSlotCount == 0)">Clear all</Button>
+                    }
                 </div>
                 <CardDescription Class="text-xs">@ActiveSlotCount active · max 255 chars each</CardDescription>
             </CardHeader>
-            <CardContent Class="flex flex-1 flex-col gap-1.5 overflow-y-auto min-h-0 pb-3">
+            <CardContent Class="flex flex-1 flex-col gap-1.5 overflow-y-auto min-h-0 pb-1">
                 @foreach (var slot in Slots)
                 {
                     bool active = slot.Slot == SelectedSlot;
                     int slotNum = slot.Slot;
                     <div @key="slot.Slot"
-                         class="@(active ? "slot-row slot-row-active" : "slot-row")"
-                         @onclick="() => SelectSlot(slotNum)">
+                         role="button"
+                         tabindex="@(IsUploading ? -1 : 0)"
+                         aria-pressed="@active"
+                         aria-disabled="@IsUploading"
+                         class="@(active ? "slot-row slot-row-active" : "slot-row")@(IsUploading ? " slot-row-disabled" : "")"
+                         @onclick="() => SelectSlot(slotNum)"
+                         @onkeydown="e => OnSlotKeyDown(e, slotNum)">
                         <div class="flex items-center gap-2 min-w-0 flex-1">
                             <Badge Variant="@(active ? BadgeVariant.Default : BadgeVariant.Secondary)">@slot.Slot</Badge>
                             <text class="text-xs truncate @(string.IsNullOrEmpty(slot.Text) ? "text-muted-foreground" : "")">@(string.IsNullOrEmpty(slot.Text) ? "(empty)" : slot.Text)</text>
                         </div>
-                        <div class="flex items-center gap-1">
+                        <div class="flex items-center gap-1 shrink-0">
+                            @if (HasUnencodableChars(slot.Text))
+                            {
+                                <Badge Variant="BadgeVariant.Destructive" title="Contains non-Latin characters (sent as '?')">?</Badge>
+                            }
                             @if (slot.Flash)
                             {
-                                <Badge Variant="BadgeVariant.Destructive">F</Badge>
+                                <Badge Variant="BadgeVariant.Outline" Class="flash-badge" title="Flash enabled (PC-only effect)">F</Badge>
                             }
-                            <Badge Variant="BadgeVariant.Outline">S@(slot.Speed)</Badge>
-                            <Badge Variant="BadgeVariant.Outline">@slot.Mode.ToDisplayName()</Badge>
+                            <Badge Variant="BadgeVariant.Outline" title="@($"Speed {slot.Speed} of 8")">S@(slot.Speed)</Badge>
+                            <Badge Variant="BadgeVariant.Outline" title="@($"Scroll mode: {slot.Mode.ToDisplayName()}")">@slot.Mode.ToDisplayName()</Badge>
                         </div>
                     </div>
                 }
@@ -118,8 +141,8 @@
         </Card>
 
         <!-- Right: Slot Editor -->
-        <Card Class="flex flex-1 flex-col min-h-0">
-            <CardHeader Class="pb-3">
+        <Card Class="flex flex-1 flex-col min-h-0 gap-2 py-3">
+            <CardHeader Class="pb-1">
                 <div class="flex items-center justify-between">
                     <div class="flex flex-col gap-0.5">
                         <CardTitle>Slot @CurrentSlot.Slot</CardTitle>
@@ -131,42 +154,44 @@
                 </div>
             </CardHeader>
 
-            <CardContent Class="flex flex-1 flex-col gap-4 overflow-y-auto min-h-0">
+            <CardContent Class="flex flex-1 flex-col gap-3 overflow-y-auto min-h-0 pb-1">
                 <div class="flex flex-col gap-1.5">
                     <Label For="slot-text">Message text</Label>
                     <Textarea Id="slot-text"
                               Value="@CurrentSlot.Text"
                               ValueChanged="OnCurrentTextChanged"
+                              MaxLength="@BadgeProtocol.MaxMessageLength"
+                              Disabled="@IsUploading"
                               Placeholder="Type scrolling text for this slot..."
                               Class="min-h-20" />
                     @if (HasNonLatinChars)
                     {
-                        <text class="text-xs text-destructive">Note: characters outside ISO-8859-1 (Latin) cannot be encoded on this badge and will be sent as '?'.</text>
+                        <text class="text-xs text-destructive">Note: characters outside ISO-8859-1 (e.g. emoji, CJK, €, smart quotes) cannot be encoded on this badge and will be sent as '?'.</text>
                     }
                 </div>
 
                 <div class="flex flex-col gap-1.5">
                     <Label>Scroll mode</Label>
-                    <ButtonGroup>
-                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Left ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="SetModeLeft">
-                            <Svg Document="@LucideIcons.ArrowLeft" Class="btn-icon" /> Left
+                    <ButtonGroup role="radiogroup" aria-label="Scroll mode">
+                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Left ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Mode == ScrollMode.Left)" @onclick="SetModeLeft" Disabled="@IsUploading">
+                            <Svg Document="@LucideIcons.ChevronLeft" Class="btn-icon" /> Left
                         </Button>
-                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Right ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="SetModeRight">
-                            <Svg Document="@LucideIcons.ArrowRight" Class="btn-icon" /> Right
+                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Right ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Mode == ScrollMode.Right)" @onclick="SetModeRight" Disabled="@IsUploading">
+                            <Svg Document="@LucideIcons.ChevronRight" Class="btn-icon" /> Right
                         </Button>
-                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Up ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="SetModeUp">
+                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Up ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Mode == ScrollMode.Up)" @onclick="SetModeUp" Disabled="@IsUploading">
                             <Svg Document="@LucideIcons.ChevronUp" Class="btn-icon" /> Up
                         </Button>
-                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Down ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="SetModeDown">
-                            <Svg Document="@LucideIcons.ArrowDown" Class="btn-icon" /> Down
+                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Down ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Mode == ScrollMode.Down)" @onclick="SetModeDown" Disabled="@IsUploading">
+                            <Svg Document="@LucideIcons.ChevronDown" Class="btn-icon" /> Down
                         </Button>
-                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Freeze ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="SetModeFreeze">
-                            Freeze
+                        <Button Variant="@(CurrentSlot.Mode == ScrollMode.Freeze ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Mode == ScrollMode.Freeze)" @onclick="SetModeFreeze" Disabled="@IsUploading">
+                            <Svg Document="@LucideIcons.Circle" Class="btn-icon" /> Freeze
                         </Button>
                     </ButtonGroup>
-                    @if (CurrentSlot.Mode == ScrollMode.Freeze && CurrentSlot.Text.Length > 4)
+                    @if (CurrentSlotClipsHorizontally)
                     {
-                        <text class="text-xs text-muted-foreground">Tip: the badge manual recommends 4 characters or fewer for Freeze mode.</text>
+                        <text class="text-xs text-muted-foreground">Tip: @CurrentSlot.Mode.ToDisplayName() mode clips past @BadgeProtocol.DisplayCols LED columns (~4 characters). Use Left or Right to scroll longer text.</text>
                     }
                 </div>
 
@@ -175,15 +200,15 @@
                         <Label>Speed (@CurrentSlot.Speed / 8)</Label>
                         <text class="text-xs text-muted-foreground">1 = slowest · 8 = fastest</text>
                     </div>
-                    <ButtonGroup>
-                        <Button Variant="@(CurrentSlot.Speed == 1 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="() => SetSpeed(1)">1</Button>
-                        <Button Variant="@(CurrentSlot.Speed == 2 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="() => SetSpeed(2)">2</Button>
-                        <Button Variant="@(CurrentSlot.Speed == 3 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="() => SetSpeed(3)">3</Button>
-                        <Button Variant="@(CurrentSlot.Speed == 4 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="() => SetSpeed(4)">4</Button>
-                        <Button Variant="@(CurrentSlot.Speed == 5 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="() => SetSpeed(5)">5</Button>
-                        <Button Variant="@(CurrentSlot.Speed == 6 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="() => SetSpeed(6)">6</Button>
-                        <Button Variant="@(CurrentSlot.Speed == 7 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="() => SetSpeed(7)">7</Button>
-                        <Button Variant="@(CurrentSlot.Speed == 8 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" @onclick="() => SetSpeed(8)">8</Button>
+                    <ButtonGroup role="radiogroup" aria-label="Scroll speed">
+                        <Button Variant="@(CurrentSlot.Speed == 1 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Speed == 1)" @onclick="() => SetSpeed(1)" Disabled="@IsUploading">1</Button>
+                        <Button Variant="@(CurrentSlot.Speed == 2 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Speed == 2)" @onclick="() => SetSpeed(2)" Disabled="@IsUploading">2</Button>
+                        <Button Variant="@(CurrentSlot.Speed == 3 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Speed == 3)" @onclick="() => SetSpeed(3)" Disabled="@IsUploading">3</Button>
+                        <Button Variant="@(CurrentSlot.Speed == 4 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Speed == 4)" @onclick="() => SetSpeed(4)" Disabled="@IsUploading">4</Button>
+                        <Button Variant="@(CurrentSlot.Speed == 5 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Speed == 5)" @onclick="() => SetSpeed(5)" Disabled="@IsUploading">5</Button>
+                        <Button Variant="@(CurrentSlot.Speed == 6 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Speed == 6)" @onclick="() => SetSpeed(6)" Disabled="@IsUploading">6</Button>
+                        <Button Variant="@(CurrentSlot.Speed == 7 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Speed == 7)" @onclick="() => SetSpeed(7)" Disabled="@IsUploading">7</Button>
+                        <Button Variant="@(CurrentSlot.Speed == 8 ? ButtonVariant.Default : ButtonVariant.Outline)" Size="ButtonSize.Sm" aria-pressed="@(CurrentSlot.Speed == 8)" @onclick="() => SetSpeed(8)" Disabled="@IsUploading">8</Button>
                     </ButtonGroup>
                 </div>
 
@@ -192,61 +217,67 @@
                         <Label For="slot-flash">Flash (PC-only effect)</Label>
                         <text class="text-xs text-muted-foreground">Blinks the text on and off. Cannot be enabled via the badge's back buttons.</text>
                     </div>
-                    <Switch Id="slot-flash" Checked="@CurrentSlot.Flash" CheckedChanged="OnFlashChanged" />
+                    <Switch Id="slot-flash" Checked="@CurrentSlot.Flash" CheckedChanged="OnFlashChanged" Disabled="@IsUploading" />
                 </div>
 
-                @if (AnySlotFrozen)
-                {
-                    <Alert>
-                        <Svg Document="@LucideIcons.Info" />
-                        <AlertTitle>Hardware LOOP note</AlertTitle>
-                        <AlertDescription>On the physical badge, LOOP mode will not run while any slot is set to Freeze.</AlertDescription>
-                    </Alert>
-                }
-
-                <div class="flex items-center justify-between pt-1">
-                    <div class="flex items-center gap-2">
-                        <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="CopyToNextSlot" Disabled="@(SelectedSlot >= 8 || IsUploading)">
-                            <Svg Document="@LucideIcons.Copy" Class="btn-icon" /> Copy to slot @(Math.Min(8, SelectedSlot + 1))
-                        </Button>
-                        <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="ClearCurrentSlot" Disabled="@IsUploading">
-                            Clear slot
-                        </Button>
-                    </div>
-                    <text class="text-xs text-muted-foreground">Brightness &amp; LOOP are toggled on the badge itself.</text>
+                <div class="flex items-center gap-2 pt-1">
+                    <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="CopyToNextSlot" Disabled="@IsUploading">
+                        <Svg Document="@LucideIcons.Copy" Class="btn-icon" /> Copy to slot @NextSlotNumber
+                    </Button>
+                    <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="ClearCurrentSlot" Disabled="@IsUploading">
+                        Clear slot
+                    </Button>
                 </div>
             </CardContent>
         </Card>
     </div>
 
     <!-- Bottom Upload Bar -->
-    <Card>
-        <CardContent Class="flex items-center justify-between gap-4 py-3">
+    <Card Class="py-2.5">
+        <CardContent Class="flex items-center justify-between gap-4 py-0">
             <div class="flex flex-1 flex-col gap-1.5 min-w-0">
                 <div class="flex items-center justify-between gap-2">
-                    <text class="text-xs font-medium @(StatusIsError ? "text-destructive" : "")">@StatusText</text>
-                    <text class="text-xs text-muted-foreground">@UploadPercent% · @BytesSent / @BadgeProtocol.TotalBytes B</text>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <text class="text-xs font-medium truncate @(StatusIsError ? "text-destructive" : "")">@StatusText</text>
+                        @if (HasUnsentChanges && !IsUploading)
+                        {
+                            <Badge Variant="BadgeVariant.Outline">Unsent</Badge>
+                        }
+                    </div>
+                    <text class="text-xs shrink-0 @(UploadAborted && !IsUploading ? "text-destructive" : "text-muted-foreground")">@UploadReadout</text>
                 </div>
                 <Progress Value="@UploadPercent" />
             </div>
 
             <div class="flex items-center gap-2">
-                @if (IsUploading)
+                @if (CanUndo && !IsUploading && !HasPendingSendConfirm)
                 {
-                    <Button Variant="ButtonVariant.Outline" @onclick="CancelUpload">Cancel</Button>
+                    <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="UndoLastChange">Undo</Button>
                 }
-                <Button Variant="ButtonVariant.Default" @onclick="OnSendClicked" Disabled="@(IsUploading || string.IsNullOrEmpty(SelectedPort))">
+                @if (HasPendingSendConfirm && !IsUploading)
+                {
+                    <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="CancelPendingSend">Cancel</Button>
+                    <Button Variant="@(PendingSendConfirm == "empty" ? ButtonVariant.Destructive : ButtonVariant.Default)" Size="ButtonSize.Sm" @onclick="ConfirmSendClicked">@(PendingSendConfirm == "empty" ? "Upload blank" : "Send anyway")</Button>
+                }
+                else
+                {
                     @if (IsUploading)
                     {
-                        <Spinner Class="size-3.5" />
-                        <span>Sending...</span>
+                        <Button Variant="ButtonVariant.Outline" @onclick="CancelUpload">Cancel</Button>
                     }
-                    else
-                    {
-                        <Svg Document="@LucideIcons.Check" Class="btn-icon" />
-                        <span>Send to Badge</span>
-                    }
-                </Button>
+                    <Button Variant="ButtonVariant.Default" @onclick="OnSendClicked" Disabled="@(IsUploading || string.IsNullOrEmpty(SelectedPort))">
+                        @if (IsUploading)
+                        {
+                            <Spinner Class="size-3.5" />
+                            <span>Sending...</span>
+                        }
+                        else
+                        {
+                            <Svg Document="@LucideIcons.ArrowRight" Class="btn-icon" />
+                            <span>Send to Badge</span>
+                        }
+                    </Button>
+                }
             </div>
         </CardContent>
     </Card>
@@ -267,16 +298,48 @@
     [State] int _uploadPercent;
     [State] string _statusText = "Ready — ~18 s transfer at 1200 baud.";
     [State] bool _statusIsError;
+    [State] bool _confirmClearAll;
+    [State] bool _canUndo;
+    [State] bool _uploadAborted;
+    [State] bool _hasUnsentChanges;
+    [State] string _pendingSendConfirm = string.Empty;
 
     readonly BadgeAnimator _animator = new();
+    readonly object _animatorLock = new();
+    List<BadgeMessage>? _undoSnapshot;
+    int _undoSelectedSlot = 1;
+    string _undoLabel = string.Empty;
+    string _lastUploadedSignature = string.Empty;
     CancellationTokenSource? _animCts;
+    CancellationTokenSource? _portWatchCts;
     CancellationTokenSource? _uploadCts;
     SynchronizationContext? _uiCtx;
 
     BadgeMessage CurrentSlot => Slots.FirstOrDefault(s => s.Slot == SelectedSlot) ?? Slots[0];
+    int NextSlotNumber => SelectedSlot >= BadgeProtocol.SlotCount ? 1 : SelectedSlot + 1;
     int ActiveSlotCount => Slots.Count(s => !string.IsNullOrEmpty(s.Text));
-    bool AnySlotFrozen => Slots.Any(s => s.Mode == ScrollMode.Freeze && !string.IsNullOrEmpty(s.Text));
-    bool HasNonLatinChars => CurrentSlot.Text.Any(c => c > 255);
+
+    string UploadReadout
+    {
+        get
+        {
+            string baseText = $"{UploadPercent}% · {BytesSent} / {BadgeProtocol.TotalBytes} B";
+            if (IsUploading)
+            {
+                int remainingBytes = Math.Max(0, BadgeProtocol.TotalBytes - BytesSent);
+                int etaSeconds = (int)Math.Ceiling(remainingBytes / (BadgeProtocol.BaudRate / 10.0));
+                return etaSeconds > 0 ? $"{baseText} · ~{etaSeconds} s left" : baseText;
+            }
+            return UploadAborted ? $"{baseText} (incomplete)" : baseText;
+        }
+    }
+    bool CurrentSlotClipsHorizontally =>
+        CurrentSlot.Mode is ScrollMode.Freeze or ScrollMode.Up or ScrollMode.Down &&
+        Font5x7.RenderColumns(CurrentSlot.Text).Length > BadgeProtocol.DisplayCols;
+    static bool HasUnencodableChars(string text) => text.Any(c => c > 255);
+    bool HasNonLatinChars => HasUnencodableChars(CurrentSlot.Text);
+    IReadOnlyList<int> NonLatinSlots => Slots.Where(s => HasUnencodableChars(s.Text)).Select(s => s.Slot).ToList();
+    bool HasPendingSendConfirm => !string.IsNullOrEmpty(PendingSendConfirm);
 
     string LitLedClass => PreviewBrightness switch
     {
@@ -290,18 +353,30 @@
     {
         get
         {
-            var m = _animator.GetCurrentMessage(Slots, SelectedSlot, LoopPreview);
+            BadgeMessage m;
+            lock (_animatorLock)
+                m = _animator.GetCurrentMessage(Slots, SelectedSlot, LoopPreview);
             string flash = m.Flash ? " · Flash" : string.Empty;
-            return $"Slot {m.Slot} · {m.Mode.ToDisplayName()} · Speed {m.Speed}{flash} · Brightness preview only";
+            string note = LoopPreview && m.Mode == ScrollMode.Freeze
+                ? "Holds ~3 s in loop"
+                : "Brightness preview only";
+            return $"Slot {m.Slot} · {m.Mode.ToDisplayName()} · Speed {m.Speed}{flash} · {note}";
         }
     }
 
     public MainPage()
     {
-        _slots = LoadInitialSlots();
+        var (initialSlots, loadWarning) = LoadInitialSlots();
+        _slots = initialSlots;
         _ports = BadgeProtocol.ListPorts();
         _selectedPort = PickDefaultPort(_ports);
-        _frame = _animator.NextFrame(_slots, _selectedSlot, false, advance: false);
+        if (loadWarning is not null)
+        {
+            _statusText = loadWarning;
+            _statusIsError = true;
+        }
+        lock (_animatorLock)
+            _frame = _animator.NextFrame(_slots, _selectedSlot, false, advance: false);
     }
 
     protected override void OnMount()
@@ -309,29 +384,89 @@
         base.OnMount();
         _uiCtx = SynchronizationContext.Current;
         StartAnimationLoop();
+        StartPortWatcher();
     }
 
     protected override void OnUnmount()
     {
         _animCts?.Cancel();
         _animCts?.Dispose();
+        _portWatchCts?.Cancel();
+        _portWatchCts?.Dispose();
         _uploadCts?.Cancel();
         _uploadCts?.Dispose();
         base.OnUnmount();
     }
 
-    static List<BadgeMessage> LoadInitialSlots()
+    void StartPortWatcher()
+    {
+        _portWatchCts?.Cancel();
+        _portWatchCts?.Dispose();
+        _portWatchCts = new CancellationTokenSource();
+        var ct = _portWatchCts.Token;
+
+        _ = Task.Run(async () =>
+        {
+            while (!ct.IsCancellationRequested)
+            {
+                try
+                {
+                    await Task.Delay(2500, ct).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+
+                if (IsUploading)
+                    continue;
+
+                var latest = BadgeProtocol.ListPorts();
+                var current = Ports;
+                bool changed = latest.Count != current.Count ||
+                    latest.Where((p, idx) => !string.Equals(p.PortName, current[idx].PortName, StringComparison.OrdinalIgnoreCase) || p.IsCp210x != current[idx].IsCp210x).Any();
+                if (!changed)
+                    continue;
+
+                PostToUi(() =>
+                {
+                    if (IsUploading)
+                        return;
+                    Ports = latest;
+                    if (string.IsNullOrEmpty(SelectedPort) || !latest.Any(p => string.Equals(p.PortName, SelectedPort, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        SelectedPort = PickDefaultPort(latest);
+                        if (!string.IsNullOrEmpty(SelectedPort))
+                            SetStatus($"Detected {SelectedPort}.", isError: false);
+                    }
+                });
+            }
+        }, ct);
+    }
+
+    static (List<BadgeMessage> Slots, string? Warning) LoadInitialSlots()
     {
         try
         {
             if (File.Exists(BadgeStorage.DefaultPresetsPath))
-                return BadgeStorage.LoadJson(BadgeStorage.DefaultPresetsPath);
+                return (BadgeStorage.LoadJson(BadgeStorage.DefaultPresetsPath), null);
         }
-        catch
+        catch (Exception ex)
         {
-            // Fall back to defaults if saved file is unreadable.
+            string backupNote = string.Empty;
+            try
+            {
+                string backupPath = BadgeStorage.DefaultPresetsPath + ".bak";
+                File.Copy(BadgeStorage.DefaultPresetsPath, backupPath, overwrite: true);
+                backupNote = " Backed up to messages.json.bak.";
+            }
+            catch
+            {
+                backupNote = " Backup failed.";
+            }
+            return (BadgeStorage.CreateDefaults(), $"Saved messages.json could not be read ({ex.Message}).{backupNote} Loaded defaults.");
         }
-        return BadgeStorage.CreateDefaults();
+        return (BadgeStorage.CreateDefaults(), null);
     }
 
     static string PickDefaultPort(IReadOnlyList<SerialPortOption> ports)
@@ -351,7 +486,14 @@
         {
             while (!ct.IsCancellationRequested)
             {
-                var current = _animator.GetCurrentMessage(Slots, SelectedSlot, LoopPreview);
+                var slotsSnapshot = Slots;
+                int selectedSnapshot = SelectedSlot;
+                bool loopSnapshot = LoopPreview;
+
+                BadgeMessage current;
+                lock (_animatorLock)
+                    current = _animator.GetCurrentMessage(slotsSnapshot, selectedSnapshot, loopSnapshot);
+
                 var delay = BadgeAnimator.GetIntervalForSpeed(current.Speed);
                 try
                 {
@@ -365,7 +507,14 @@
                 if (!IsPlaying)
                     continue;
 
-                var nextFrame = _animator.NextFrame(Slots, SelectedSlot, LoopPreview, advance: true);
+                slotsSnapshot = Slots;
+                selectedSnapshot = SelectedSlot;
+                loopSnapshot = LoopPreview;
+
+                bool[] nextFrame;
+                lock (_animatorLock)
+                    nextFrame = _animator.NextFrame(slotsSnapshot, selectedSnapshot, loopSnapshot, advance: true);
+
                 PostToUi(() => Frame = nextFrame);
             }
         }, ct);
@@ -386,20 +535,203 @@
     void SetBright50() => PreviewBrightness = 50;
     void SetBright25() => PreviewBrightness = 25;
 
+    bool[] ResetAndRefreshPreview(IReadOnlyList<BadgeMessage> slots, int selectedSlot, bool loopPreview, bool focusSlot = false)
+    {
+        lock (_animatorLock)
+        {
+            if (focusSlot && loopPreview)
+                _animator.FocusSlot(slots, selectedSlot);
+            else
+                _animator.Reset();
+            return _animator.NextFrame(slots, selectedSlot, loopPreview, advance: false);
+        }
+    }
+
+    static string ComputeSlotsSignature(IReadOnlyList<BadgeMessage> slots) =>
+        string.Join("\n", slots
+            .OrderBy(s => s.Slot)
+            .Select(s => $"{s.Slot}|{s.Speed}|{(int)s.Mode}|{(s.Flash ? 1 : 0)}|{s.Text}"));
+
+    void MarkSlotsChanged(IReadOnlyList<BadgeMessage> slots)
+    {
+        if (string.IsNullOrEmpty(_lastUploadedSignature))
+            return;
+        bool dirty = ComputeSlotsSignature(slots) != _lastUploadedSignature;
+        bool becameDirty = dirty && !HasUnsentChanges;
+        HasUnsentChanges = dirty;
+        if (becameDirty && !IsUploading)
+        {
+            UploadAborted = false;
+            BytesSent = 0;
+            UploadPercent = 0;
+            if (!StatusIsError)
+                SetStatus("Unsent changes — ready to upload (~18 s).", isError: false);
+        }
+    }
+
+    void OnSlotKeyDown(KeyEvent e, int slotNumber)
+    {
+        if (IsUploading)
+            return;
+        if (e.Key == "Enter" || e.Key == " ")
+        {
+            SelectSlot(slotNumber);
+            e.PreventDefault();
+            e.StopPropagation();
+        }
+    }
+
+    void OnRootKeyDown(KeyEvent e)
+    {
+        if (e.Key == "Escape")
+        {
+            if (IsUploading)
+            {
+                CancelUpload();
+                e.PreventDefault();
+            }
+            else if (HasPendingSendConfirm)
+            {
+                CancelPendingSend();
+                e.PreventDefault();
+            }
+            else if (ConfirmClearAll)
+            {
+                CancelClearAll();
+                e.PreventDefault();
+            }
+            return;
+        }
+
+        if (e.HasPrimaryModifier && !e.Modifiers.HasFlag(KeyModifiers.Alt))
+        {
+            string key = e.Key.ToLowerInvariant();
+            if (key == "s" && !IsUploading)
+            {
+                OnSaveClicked();
+                e.PreventDefault();
+                return;
+            }
+            if (key == "o" && !IsUploading)
+            {
+                OnLoadClicked();
+                e.PreventDefault();
+                return;
+            }
+            if (e.Key == "Enter" && !IsUploading)
+            {
+                OnSendClicked();
+                e.PreventDefault();
+                return;
+            }
+            if (key == "z" && !IsUploading && CanUndo && !IsTextInputTarget(e.Target))
+            {
+                UndoLastChange();
+                e.PreventDefault();
+                return;
+            }
+        }
+
+        if (e.Modifiers == KeyModifiers.Alt && e.Key.Length == 1 && e.Key[0] is >= '1' and <= '8' && !IsUploading)
+        {
+            SelectSlot(e.Key[0] - '0');
+            e.PreventDefault();
+            return;
+        }
+
+        if (e.Key == " " && e.Modifiers == KeyModifiers.None && !IsInteractiveTarget(e.Target))
+        {
+            TogglePlaying();
+            e.PreventDefault();
+        }
+    }
+
+    static bool IsTextInputTarget(Element? target)
+    {
+        for (var cur = target; cur is not null; cur = cur.Parent)
+        {
+            string name = cur.GetType().Name;
+            if (name.Contains("Input", StringComparison.Ordinal) ||
+                name.Contains("TextArea", StringComparison.Ordinal) ||
+                name.Contains("Textarea", StringComparison.Ordinal) ||
+                name.Contains("Editor", StringComparison.Ordinal))
+                return true;
+        }
+        return false;
+    }
+
+    static bool IsInteractiveTarget(Element? target)
+    {
+        for (var cur = target; cur is not null; cur = cur.Parent)
+        {
+            string name = cur.GetType().Name;
+            if (name.Contains("Input", StringComparison.Ordinal) ||
+                name.Contains("TextArea", StringComparison.Ordinal) ||
+                name.Contains("Textarea", StringComparison.Ordinal) ||
+                name.Contains("Editor", StringComparison.Ordinal) ||
+                name.Contains("Button", StringComparison.Ordinal) ||
+                name.Contains("Select", StringComparison.Ordinal) ||
+                name.Contains("Switch", StringComparison.Ordinal))
+                return true;
+        }
+        return false;
+    }
+
+    bool[] RefreshPreview(IReadOnlyList<BadgeMessage> slots, int selectedSlot, bool loopPreview)
+    {
+        lock (_animatorLock)
+            return _animator.NextFrame(slots, selectedSlot, loopPreview, advance: false);
+    }
+
+    void SaveUndo(string label)
+    {
+        _undoSnapshot = Slots.ToList();
+        _undoSelectedSlot = SelectedSlot;
+        _undoLabel = label;
+        CanUndo = true;
+    }
+
+    void UndoLastChange()
+    {
+        if (IsUploading || _undoSnapshot is null)
+            return;
+
+        var restored = _undoSnapshot.ToList();
+        int restoredSlot = Math.Clamp(_undoSelectedSlot, 1, BadgeProtocol.SlotCount);
+        string label = _undoLabel;
+        _undoSnapshot = null;
+        _undoLabel = string.Empty;
+        CanUndo = false;
+        ConfirmClearAll = false;
+        PendingSendConfirm = string.Empty;
+
+        Slots = restored;
+        SelectedSlot = restoredSlot;
+        bool saved = AutoSave();
+        MarkSlotsChanged(restored);
+        Frame = ResetAndRefreshPreview(restored, restoredSlot, LoopPreview, focusSlot: true);
+        if (saved)
+            SetStatus(string.IsNullOrEmpty(label) ? "Undid last change." : $"Undid: {label}", isError: false);
+    }
+
     void OnLoopPreviewChanged(bool value)
     {
         LoopPreview = value;
-        _animator.Reset();
-        Frame = _animator.NextFrame(Slots, SelectedSlot, LoopPreview, advance: false);
+        Frame = ResetAndRefreshPreview(Slots, SelectedSlot, value);
     }
 
     void OnPortChanged(string? value)
     {
+        if (IsUploading)
+            return;
+        PendingSendConfirm = string.Empty;
         SelectedPort = value ?? string.Empty;
     }
 
     void RefreshPorts()
     {
+        if (IsUploading)
+            return;
         var list = BadgeProtocol.ListPorts();
         Ports = list;
         if (!list.Any(p => string.Equals(p.PortName, SelectedPort, StringComparison.OrdinalIgnoreCase)))
@@ -409,25 +741,42 @@
 
     void SelectSlot(int slotNumber)
     {
+        if (IsUploading)
+            return;
+        ConfirmClearAll = false;
+        PendingSendConfirm = string.Empty;
         SelectedSlot = slotNumber;
-        _animator.Reset();
-        Frame = _animator.NextFrame(Slots, SelectedSlot, LoopPreview, advance: false);
+        Frame = ResetAndRefreshPreview(Slots, slotNumber, LoopPreview, focusSlot: true);
     }
 
-    void UpdateCurrentSlot(Func<BadgeMessage, BadgeMessage> transform)
+    bool UpdateCurrentSlot(Func<BadgeMessage, BadgeMessage> transform)
     {
+        if (IsUploading)
+            return false;
+        ConfirmClearAll = false;
+        PendingSendConfirm = string.Empty;
         var updated = Slots.Select(s => s.Slot == SelectedSlot ? transform(s) : s).ToList();
         Slots = updated;
-        AutoSave();
-        Frame = _animator.NextFrame(updated, SelectedSlot, LoopPreview, advance: false);
+        bool saved = AutoSave();
+        MarkSlotsChanged(updated);
+        Frame = RefreshPreview(updated, SelectedSlot, LoopPreview);
+        return saved;
     }
 
     void OnCurrentTextChanged(string? value)
     {
-        string text = value ?? string.Empty;
-        if (text.Length > BadgeProtocol.MaxMessageLength)
-            text = text[..BadgeProtocol.MaxMessageLength];
-        UpdateCurrentSlot(s => s with { Text = text });
+        if (IsUploading)
+            return;
+        string sanitized = BadgeProtocol.SanitizeMessageText(value, out bool hadControlChars, out bool wasTruncated);
+        bool saved = UpdateCurrentSlot(s => s with { Text = sanitized });
+        if (!saved)
+            return;
+        if (hadControlChars && wasTruncated)
+            SetStatus($"Removed unsupported line breaks/control characters and trimmed slot {SelectedSlot} to {BadgeProtocol.MaxMessageLength} chars.", isError: false);
+        else if (hadControlChars)
+            SetStatus("Removed unsupported line breaks/control characters (badge text is single-line).", isError: false);
+        else if (wasTruncated)
+            SetStatus($"Slot {SelectedSlot} text trimmed to {BadgeProtocol.MaxMessageLength} characters.", isError: false);
     }
 
     void SetModeLeft() => UpdateCurrentSlot(s => s with { Mode = ScrollMode.Left });
@@ -440,49 +789,130 @@
 
     void ClearCurrentSlot()
     {
-        UpdateCurrentSlot(s => s with { Text = string.Empty, Flash = false, Mode = ScrollMode.Left, Speed = 3 });
+        if (IsUploading)
+            return;
+        ConfirmClearAll = false;
+        int slotNum = SelectedSlot;
+        SaveUndo($"cleared slot {slotNum}.");
+        if (UpdateCurrentSlot(s => s with { Text = string.Empty, Flash = false, Mode = ScrollMode.Left, Speed = 3 }))
+            SetStatus($"Cleared slot {slotNum}.", isError: false);
     }
 
     void CopyToNextSlot()
     {
-        if (SelectedSlot >= BadgeProtocol.SlotCount)
+        if (IsUploading)
             return;
+        ConfirmClearAll = false;
+        PendingSendConfirm = string.Empty;
         var src = CurrentSlot;
-        int target = SelectedSlot + 1;
-        Slots = Slots.Select(s => s.Slot == target
+        int sourceSlot = SelectedSlot;
+        int target = NextSlotNumber;
+        bool replaced = !string.IsNullOrEmpty(Slots.FirstOrDefault(s => s.Slot == target)?.Text);
+        SaveUndo($"copied slot {sourceSlot} to slot {target}.");
+        var updated = Slots.Select(s => s.Slot == target
             ? src with { Slot = target }
             : s).ToList();
+        Slots = updated;
         SelectedSlot = target;
-        AutoSave();
+        bool saved = AutoSave();
+        MarkSlotsChanged(updated);
+        Frame = ResetAndRefreshPreview(updated, target, LoopPreview, focusSlot: true);
+        if (saved)
+            SetStatus(replaced
+                ? $"Copied slot {sourceSlot} to slot {target} (replaced previous text)."
+                : $"Copied slot {sourceSlot} to slot {target}.", isError: false);
     }
 
-    void ClearAllSlots()
+    void RequestClearAllSlots()
     {
-        Slots = Enumerable.Range(1, BadgeProtocol.SlotCount)
+        if (IsUploading || ActiveSlotCount == 0)
+            return;
+        PendingSendConfirm = string.Empty;
+        ConfirmClearAll = true;
+    }
+
+    void CancelClearAll()
+    {
+        ConfirmClearAll = false;
+    }
+
+    void ConfirmClearAllSlots()
+    {
+        if (IsUploading)
+            return;
+        ConfirmClearAll = false;
+        PendingSendConfirm = string.Empty;
+        SaveUndo("cleared all 8 slots.");
+        var cleared = Enumerable.Range(1, BadgeProtocol.SlotCount)
             .Select(i => new BadgeMessage(i, string.Empty, 3, ScrollMode.Left, false))
             .ToList();
-        AutoSave();
-        SetStatus("Cleared all 8 message slots.", isError: false);
+        Slots = cleared;
+        bool saved = AutoSave();
+        MarkSlotsChanged(cleared);
+        Frame = ResetAndRefreshPreview(cleared, SelectedSlot, LoopPreview);
+        if (saved)
+            SetStatus("Cleared all 8 message slots.", isError: false);
     }
 
-    void AutoSave()
+    bool AutoSave()
     {
         try
         {
             BadgeStorage.SaveJson(BadgeStorage.DefaultPresetsPath, Slots);
+            return true;
         }
-        catch
+        catch (Exception ex)
         {
-            // Ignore best-effort autosave failures.
+            SetStatus($"Auto-save failed: {ex.Message}", isError: true);
+            return false;
         }
     }
 
     void OnLoadClicked() => _ = LoadPresetsAsync();
     void OnSaveClicked() => _ = SavePresetsAsync();
-    void OnSendClicked() => _ = SendToBadgeAsync();
+    void OnSendClicked() => RequestSendToBadge();
+    void ConfirmSendClicked() => _ = SendToBadgeAsync();
+
+    void CancelPendingSend()
+    {
+        PendingSendConfirm = string.Empty;
+        SetStatus("Upload cancelled before starting.", isError: false);
+    }
+
+    void RequestSendToBadge()
+    {
+        if (IsUploading)
+            return;
+
+        if (string.IsNullOrWhiteSpace(SelectedPort))
+        {
+            SetStatus("Select a COM port first — plug in the badge and click Refresh.", isError: true);
+            return;
+        }
+
+        ConfirmClearAll = false;
+
+        if (ActiveSlotCount == 0)
+        {
+            PendingSendConfirm = "empty";
+            SetStatus("All 8 slots are empty. Upload blank messages to clear the badge?", isError: false);
+            return;
+        }
+
+        var nonLatin = NonLatinSlots;
+        if (nonLatin.Count > 0)
+        {
+            PendingSendConfirm = "nonlatin";
+            SetStatus($"Slot(s) {string.Join(", ", nonLatin)} contain non-Latin characters that will be sent as '?'.", isError: false);
+            return;
+        }
+
+        _ = SendToBadgeAsync();
+    }
 
     async Task LoadPresetsAsync()
     {
+        string fileName = "preset";
         try
         {
             var opts = new FilePickerOptions { Title = "Load Badge Preset (JSON or legacy MESSAGE.TXT)" };
@@ -499,23 +929,34 @@
                 return;
 
             var file = files[0];
+            fileName = file.Name;
             await using var stream = await file.OpenReadAsync();
-            var loaded = file.Name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)
-                ? BadgeStorage.ImportLegacyMessageTxt(stream)
-                : BadgeStorage.LoadJson(stream);
+            List<BadgeMessage> loaded;
+            List<string> warnings = [];
+            if (file.Name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
+                (loaded, warnings) = BadgeStorage.ImportLegacyMessageTxtWithWarnings(stream);
+            else
+                loaded = BadgeStorage.LoadJson(stream);
 
             PostToUi(() =>
             {
+                ConfirmClearAll = false;
+                PendingSendConfirm = string.Empty;
+                SaveUndo($"loaded {file.Name}.");
                 Slots = loaded;
-                AutoSave();
-                _animator.Reset();
-                Frame = _animator.NextFrame(loaded, SelectedSlot, LoopPreview, advance: false);
-                SetStatus($"Loaded {file.Name}.", isError: false);
+                bool saved = AutoSave();
+                MarkSlotsChanged(loaded);
+                Frame = ResetAndRefreshPreview(loaded, SelectedSlot, LoopPreview, focusSlot: true);
+                if (saved)
+                {
+                    string warnNote = warnings.Count > 0 ? $" Warnings: {string.Join("; ", warnings)}." : string.Empty;
+                    SetStatus($"Loaded {file.Name}.{warnNote}", isError: false);
+                }
             });
         }
         catch (Exception ex)
         {
-            PostToUi(() => SetStatus($"Load failed: {ex.Message}", isError: true));
+            PostToUi(() => SetStatus(FormatLoadError(ex, fileName), isError: true));
         }
     }
 
@@ -542,19 +983,28 @@
 
             var file = result.Value;
             var snapshot = Slots;
+            bool isLegacyTxt = file.Name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase);
             await using (var stream = await file.OpenWriteAsync())
             {
-                if (file.Name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
+                if (isLegacyTxt)
                     BadgeStorage.ExportLegacyMessageTxt(stream, snapshot);
                 else
                     BadgeStorage.SaveJson(stream, snapshot);
             }
 
-            PostToUi(() => SetStatus($"Saved {file.Name}.", isError: false));
+            string warning = string.Empty;
+            if (isLegacyTxt)
+            {
+                var nonLatin = snapshot.Where(s => HasUnencodableChars(s.Text)).Select(s => s.Slot).ToList();
+                if (nonLatin.Count > 0)
+                    warning = $" Non-Latin chars in slot(s) {string.Join(", ", nonLatin)} were saved as '?'.";
+            }
+
+            PostToUi(() => SetStatus($"Saved {file.Name}.{warning}", isError: false));
         }
         catch (Exception ex)
         {
-            PostToUi(() => SetStatus($"Save failed: {ex.Message}", isError: true));
+            PostToUi(() => SetStatus($"Could not save preset: {ex.Message}", isError: true));
         }
     }
 
@@ -565,44 +1015,78 @@
 
         if (string.IsNullOrWhiteSpace(SelectedPort))
         {
-            SetStatus("Select a COM port first.", isError: true);
+            SetStatus("Select a COM port first — plug in the badge and click Refresh.", isError: true);
             return;
         }
 
+        ConfirmClearAll = false;
+        PendingSendConfirm = string.Empty;
+        UploadAborted = false;
         _uploadCts?.Dispose();
         _uploadCts = new CancellationTokenSource();
         IsUploading = true;
         BytesSent = 0;
         UploadPercent = 0;
+        bool uploadDone = false;
         SetStatus($"Opening {SelectedPort} at 1200 baud...", isError: false);
 
         var progress = new Progress<UploadProgress>(p =>
         {
-            if (p.BytesSent < BytesSent)
+            if (uploadDone || p.BytesSent < BytesSent)
                 return;
             BytesSent = p.BytesSent;
             UploadPercent = p.Percent;
             StatusText = p.Stage;
         });
 
+        var snapshot = Slots.ToList();
+        string uploadedSignature = ComputeSlotsSignature(snapshot);
         try
         {
-            await BadgeProtocol.SendAsync(SelectedPort, Slots, progress, _uploadCts.Token);
+            await BadgeProtocol.SendAsync(SelectedPort, snapshot, progress, _uploadCts.Token);
+            uploadDone = true;
+            _lastUploadedSignature = uploadedSignature;
+            HasUnsentChanges = false;
+            BytesSent = BadgeProtocol.TotalBytes;
+            UploadPercent = 100;
+            UploadAborted = false;
             SetStatus($"Uploaded all 8 slots to {SelectedPort} successfully!", isError: false);
         }
         catch (OperationCanceledException)
         {
-            SetStatus("Upload cancelled.", isError: false);
+            uploadDone = true;
+            UploadAborted = true;
+            SetStatus($"Upload cancelled at {UploadPercent}%. Re-send all 8 slots to ensure the badge has a complete message table.", isError: false);
         }
         catch (Exception ex)
         {
-            SetStatus($"Upload failed: {ex.Message}", isError: true);
+            uploadDone = true;
+            UploadAborted = true;
+            string recovery = BytesSent > 0 ? " Re-send all 8 slots once fixed." : string.Empty;
+            SetStatus(FormatUploadError(ex, SelectedPort) + recovery, isError: true);
         }
         finally
         {
+            uploadDone = true;
             IsUploading = false;
         }
     }
+
+    static string FormatUploadError(Exception ex, string portName) => ex switch
+    {
+        UnauthorizedAccessException => $"Port {portName} is already in use — close SeBadge.exe or other serial apps and try again.",
+        FileNotFoundException or DirectoryNotFoundException => $"Port {portName} was not found — check the USB cable and click Refresh.",
+        TimeoutException => $"Timed out writing to {portName} — check the USB cable, reconnect the badge, and try again.",
+        IOException => $"Connection lost on {portName} ({ex.Message}) — check the USB cable and click Refresh.",
+        _ => $"Upload failed on {portName}: {ex.Message}",
+    };
+
+    static string FormatLoadError(Exception ex, string fileName) => ex switch
+    {
+        JsonException => $"Could not load {fileName}: invalid JSON format. Check that it is a badge preset file.",
+        IOException or UnauthorizedAccessException => $"Could not read {fileName}: {ex.Message}",
+        _ => $"Load failed ({fileName}): {ex.Message}",
+    };
 
     void CancelUpload()
     {

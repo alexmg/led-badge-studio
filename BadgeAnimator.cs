@@ -11,10 +11,12 @@ public sealed class BadgeAnimator
 {
     public const int Rows = BadgeProtocol.DisplayRows; // 7
     public const int Cols = BadgeProtocol.DisplayCols; // 24
+    public static readonly TimeSpan FreezeHoldDuration = TimeSpan.FromSeconds(3);
 
     private int _step;
     private int _activeLoopIndex;
     private int _blinkTick;
+    private bool _seedVisibleOnNextFrame = true;
     private string _lastKey = string.Empty;
     private byte[] _cachedCols = [];
 
@@ -37,7 +39,35 @@ public sealed class BadgeAnimator
         _step = 0;
         _activeLoopIndex = 0;
         _blinkTick = 0;
+        _seedVisibleOnNextFrame = true;
         FlashVisible = true;
+    }
+
+    public void FocusSlot(IReadOnlyList<BadgeMessage> slots, int slotNumber)
+    {
+        _step = 0;
+        _blinkTick = 0;
+        _seedVisibleOnNextFrame = true;
+        FlashVisible = true;
+
+        var nonEmpty = slots.Where(s => !string.IsNullOrEmpty(s.Text)).ToList();
+        int idx = nonEmpty.FindIndex(s => s.Slot == slotNumber);
+        _activeLoopIndex = idx >= 0 ? idx : 0;
+    }
+
+    private static int InitialStepForMode(ScrollMode mode, int totalCols)
+    {
+        if (totalCols <= 0)
+            return 0;
+
+        return mode switch
+        {
+            ScrollMode.Left => totalCols < Cols ? Cols - ((Cols - totalCols) / 2) : Cols,
+            ScrollMode.Right => totalCols < Cols ? (totalCols - 1) + ((Cols - totalCols) / 2) : totalCols - 1,
+            ScrollMode.Up => Rows * 2,
+            ScrollMode.Down => Rows * 2,
+            _ => 0,
+        };
     }
 
     public BadgeMessage GetCurrentMessage(IReadOnlyList<BadgeMessage> slots, int selectedSlot, bool loopAll)
@@ -65,7 +95,13 @@ public sealed class BadgeAnimator
         {
             _lastKey = key;
             _cachedCols = Font5x7.RenderColumns(msg.Text);
-            _step = 0;
+            _step = advance ? 0 : InitialStepForMode(msg.Mode, _cachedCols.Length);
+            _seedVisibleOnNextFrame = false;
+        }
+        else if (_seedVisibleOnNextFrame)
+        {
+            _step = InitialStepForMode(msg.Mode, _cachedCols.Length);
+            _seedVisibleOnNextFrame = false;
         }
 
         if (advance)
@@ -98,7 +134,9 @@ public sealed class BadgeAnimator
                     if (advance)
                     {
                         _step++;
-                        if (loopAll && _step > 20)
+                        int holdTicks = Math.Max(1, (int)Math.Round(
+                            FreezeHoldDuration.TotalMilliseconds / GetIntervalForSpeed(msg.Speed).TotalMilliseconds));
+                        if (loopAll && _step >= holdTicks)
                             AdvanceLoop(slots);
                     }
                     break;

@@ -79,13 +79,59 @@ public static class BadgeProtocol
         return header;
     }
 
+    public static string SanitizeMessageText(string? text) =>
+        SanitizeMessageText(text, out _, out _);
+
+    public static string SanitizeMessageText(string? text, out bool hadControlChars, out bool wasTruncated)
+    {
+        hadControlChars = false;
+        wasTruncated = false;
+        if (string.IsNullOrEmpty(text))
+            return string.Empty;
+
+        var sb = new StringBuilder(Math.Min(text.Length, MaxMessageLength));
+        for (int i = 0; i < text.Length; i++)
+        {
+            char c = text[i];
+            if (c == '\r')
+            {
+                hadControlChars = true;
+                if (i + 1 < text.Length && text[i + 1] == '\n')
+                    i++;
+                sb.Append(' ');
+            }
+            else if (c == '\n' || c == '\t')
+            {
+                hadControlChars = true;
+                sb.Append(' ');
+            }
+            else if (c < 0x20 || (c >= 0x7F && c <= 0x9F))
+            {
+                hadControlChars = true;
+            }
+            else
+            {
+                sb.Append(c);
+            }
+        }
+
+        if (sb.Length > MaxMessageLength)
+        {
+            wasTruncated = true;
+            return sb.ToString(0, MaxMessageLength);
+        }
+
+        return sb.ToString();
+    }
+
     public static byte[] BuildSlotPayload(string text)
     {
         var payload = new byte[SlotPayloadSize];
-        if (string.IsNullOrEmpty(text))
+        string sanitized = SanitizeMessageText(text);
+        if (string.IsNullOrEmpty(sanitized))
             return payload;
 
-        var raw = Encoding.Latin1.GetBytes(text);
+        var raw = Encoding.Latin1.GetBytes(sanitized);
         int len = Math.Min(MaxMessageLength, raw.Length);
         for (int i = 0; i < len; i++)
             payload[i] = EncodeChar(raw[i]);
@@ -104,7 +150,7 @@ public static class BadgeProtocol
                 : m with
                 {
                     Slot = i + 1,
-                    Text = m.Text.Length > MaxMessageLength ? m.Text[..MaxMessageLength] : m.Text,
+                    Text = SanitizeMessageText(m.Text),
                     Speed = Math.Clamp(m.Speed, 1, 8),
                 });
         }

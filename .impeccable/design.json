@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T01:58:36+10:00",
+  "title": "Design System: LED Badge Studio (7×24)",
+  "extensions": {
+    "colorMeta": {
+      "phosphor-cyan": {
+        "role": "primary",
+        "displayName": "Phosphor Cyan",
+        "canonical": "#60d5ff",
+        "tonalRamp": ["#052638", "#07405e", "#085b85", "#0977ad", "#0ca2d8", "#35c0f0", "#60d5ff", "#ccf1ff"]
+      },
+      "ice-rim": {
+        "role": "primary",
+        "displayName": "Ice Rim",
+        "canonical": "#a5ecff",
+        "tonalRamp": ["#092a36", "#0f4659", "#17647d", "#2484a3", "#3ca8c9", "#69cceb", "#a5ecff", "#e6faff"]
+      },
+      "signal-sky": {
+        "role": "primary",
+        "displayName": "Signal Sky",
+        "canonical": "#38bdf8",
+        "tonalRamp": ["#082538", "#0b3d5c", "#0c5682", "#0f72aa", "#1c94d4", "#38bdf8", "#80d6fc", "#ddf4ff"]
+      },
+      "arc-halo": {
+        "role": "primary",
+        "displayName": "Arc Halo",
+        "canonical": "#0ea5e9",
+        "tonalRamp": ["#072233", "#093957", "#0b527d", "#0c6da6", "#0e8ad1", "#0ea5e9", "#63c8f5", "#d8f2fc"]
+      },
+      "sky-rim": {
+        "role": "primary",
+        "displayName": "Sky Rim",
+        "canonical": "#7dd3fc",
+        "tonalRamp": ["#092738", "#0d405e", "#125b85", "#1c78ad", "#319bd4", "#55baf2", "#7dd3fc", "#e0f5ff"]
+      },
+      "cobalt-mid": {
+        "role": "primary",
+        "displayName": "Cobalt Mid",
+        "canonical": "#0284c7",
+        "tonalRamp": ["#041f30", "#05334f", "#044970", "#036094", "#0274b0", "#0284c7", "#4db3e6", "#d4eefc"]
+      },
+      "dim-diode": {
+        "role": "primary",
+        "displayName": "Dim Diode",
+        "canonical": "#075985",
+        "tonalRamp": ["#041d2b", "#052d42", "#063e5c", "#075985", "#1175a8", "#2d95c7", "#6fbce0", "#d9effa"]
+      },
+      "active-wash": {
+        "role": "primary",
+        "displayName": "Active Wash",
+        "canonical": "rgba(56, 189, 248, 0.12)",
+        "tonalRamp": ["#082538", "#0b3d5c", "#0c5682", "#0f72aa", "#1c94d4", "#38bdf8", "#80d6fc", "#ddf4ff"]
+      },
+      "chassis-slate": {
+        "role": "neutral",
+        "displayName": "Chassis Slate",
+        "canonical": "#10151f",
+        "tonalRamp": ["#0b0e14", "#10151f", "#1d2535", "#313e54", "#4f5f7a", "#7888a3", "#adb9cc", "#e6ebf2"]
+      },
+      "chassis-deep": {
+        "role": "neutral",
+        "displayName": "Chassis Deep",
+        "canonical": "#090d14",
+        "tonalRamp": ["#06090e", "#090d14", "#161e2b", "#2a3548", "#47566e", "#728199", "#a8b4c7", "#e5eaf0"]
+      },
+      "bezel-seam": {
+        "role": "neutral",
+        "displayName": "Bezel Seam",
+        "canonical": "#263244",
+        "tonalRamp": ["#111720", "#1b2431", "#263244", "#384861", "#526685", "#7689a8", "#a8b7ce", "#e4eaf2"]
+      },
+      "obsidian-screen": {
+        "role": "neutral",
+        "displayName": "Obsidian Screen",
+        "canonical": "#04070d",
+        "tonalRamp": ["#04070d", "#0c121c", "#182130", "#29354a", "#45546e", "#6d7d96", "#a4b1c4", "#e3e8f0"]
+      },
+      "recess-edge": {
+        "role": "neutral",
+        "displayName": "Recess Edge",
+        "canonical": "#162235",
+        "tonalRamp": ["#0b121c", "#111a29", "#162235", "#253754", "#3d557a", "#637ca3", "#9fb3cf", "#e1e9f5"]
+      },
+      "unlit-socket": {
+        "role": "neutral",
+        "displayName": "Unlit Socket",
+        "canonical": "#101a2a",
+        "tonalRamp": ["#090f18", "#101a2a", "#1c2b42", "#2d4363", "#48638c", "#6f8ab3", "#a6bad6", "#e2ebf7"]
+      },
+      "flash-amber-dark": {
+        "role": "secondary",
+        "displayName": "Flash Amber (Dark)",
+        "canonical": "#fbbf24",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fef3c7"]
+      },
+      "flash-amber-border-dark": {
+        "role": "secondary",
+        "displayName": "Flash Amber Border (Dark)",
+        "canonical": "#d97706",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fef3c7"]
+      },
+      "flash-amber-wash-dark": {
+        "role": "secondary",
+        "displayName": "Flash Amber Wash (Dark)",
+        "canonical": "rgba(245, 158, 11, 0.14)",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fef3c7"]
+      },
+      "flash-amber-light": {
+        "role": "secondary",
+        "displayName": "Flash Amber (Light)",
+        "canonical": "#92400e",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fef3c7"]
+      },
+      "flash-amber-border-light": {
+        "role": "secondary",
+        "displayName": "Flash Amber Border (Light)",
+        "canonical": "#b45309",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fef3c7"]
+      },
+      "flash-amber-wash-light": {
+        "role": "secondary",
+        "displayName": "Flash Amber Wash (Light)",
+        "canonical": "rgba(217, 119, 6, 0.12)",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fef3c7"]
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Single top-left application heading (LED Badge Studio)."
+      },
+      "panel-title": {
+        "displayName": "Panel Title",
+        "purpose": "Section headers such as Message Slots (1–8) and Slot N."
+      },
+      "body-label": {
+        "displayName": "Body & Control Label",
+        "purpose": "Form field labels and primary action button text."
+      },
+      "caption": {
+        "displayName": "Caption & Readout",
+        "purpose": "Subtitles, preview captions, helper tips, slot text previews, and byte counters."
+      },
+      "status-label": {
+        "displayName": "Status Label",
+        "purpose": "Bottom upload status line, switching to destructive color on errors."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bezel-lift",
+        "value": "0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+        "purpose": "Grounds the molded badge bezel off the flat card plane with a deep drop shadow and faint top-edge specular lip."
+      },
+      {
+        "name": "led-glow-100",
+        "value": "0 0 8px #0ea5e9, 0 0 16px rgba(56, 189, 248, 0.65)",
+        "purpose": "Full-power cyan phosphor halo around 100% lit LEDs."
+      },
+      {
+        "name": "led-glow-75",
+        "value": "0 0 6px rgba(14, 165, 233, 0.8)",
+        "purpose": "Moderated halo at 75% simulated brightness."
+      },
+      {
+        "name": "led-glow-50",
+        "value": "0 0 4px rgba(2, 132, 199, 0.65)",
+        "purpose": "Tight glow at 50% simulated brightness."
+      },
+      {
+        "name": "led-glow-25",
+        "value": "0 0 2px rgba(7, 89, 133, 0.5)",
+        "purpose": "Faint halo at 25% simulated brightness."
+      }
+    ],
+    "motion": [
+      {
+        "name": "badge-speed-1",
+        "value": "220ms",
+        "purpose": "Slowest LED preview animation frame interval (speed 1 of 8)."
+      },
+      {
+        "name": "badge-speed-4",
+        "value": "110ms",
+        "purpose": "Default mid-speed LED preview frame interval (speed 4 of 8)."
+      },
+      {
+        "name": "badge-speed-8",
+        "value": "35ms",
+        "purpose": "Fastest LED preview animation frame interval (speed 8 of 8)."
+      },
+      {
+        "name": "badge-flash-toggle",
+        "value": "4 frames",
+        "purpose": "PC-only flash visibility toggle cadence inside BadgeAnimator."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "window-default",
+        "value": "1100px × 940px"
+      },
+      {
+        "name": "window-min",
+        "value": "960px × 760px"
+      },
+      {
+        "name": "slot-list-width",
+        "value": "356px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "LED Badge Preview Bezel",
+      "kind": "custom",
+      "refersTo": "badge-bezel",
+      "description": "Signature molded hardware bezel framing the recessed 7×24 dot-matrix screen.",
+      "html": "<div class=\"ds-badge-bezel\"><div class=\"ds-badge-screen\"><div class=\"ds-led-row\"><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led ds-on-100\"></span></div><div class=\"ds-led-row\"><span class=\"ds-led\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span></div><div class=\"ds-led-row\"><span class=\"ds-led\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led ds-on-100\"></span></div><div class=\"ds-led-row\"><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span><span class=\"ds-led ds-on-100\"></span><span class=\"ds-led\"></span></div></div></div>",
+      "css": ".ds-badge-bezel { display: inline-block; background: linear-gradient(180deg, #10151f 0%, #090d14 100%); border: 2px solid #263244; border-radius: 16px; padding: 14px 20px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08); } .ds-badge-screen { background: #04070d; border: 1px solid #162235; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 5px; } .ds-led-row { display: flex; flex-direction: row; gap: 5px; justify-content: center; } .ds-led { width: 14px; height: 14px; border-radius: 9999px; background: #101a2a; border: 1px solid #162235; display: inline-block; } .ds-on-100 { background: #60d5ff; border-color: #a5ecff; box-shadow: 0 0 8px #0ea5e9, 0 0 16px rgba(56, 189, 248, 0.65); }"
+    },
+    {
+      "name": "LED Brightness Ramp",
+      "kind": "custom",
+      "refersTo": "led-dot-100",
+      "description": "Unlit socket plus the four simulated diode brightness levels (25%, 50%, 75%, 100%).",
+      "html": "<div class=\"ds-led-ramp\"><div class=\"ds-led-step\"><span class=\"ds-dot-off\"></span><span>Off</span></div><div class=\"ds-led-step\"><span class=\"ds-dot-off ds-dot-25\"></span><span>25%</span></div><div class=\"ds-led-step\"><span class=\"ds-dot-off ds-dot-50\"></span><span>50%</span></div><div class=\"ds-led-step\"><span class=\"ds-dot-off ds-dot-75\"></span><span>75%</span></div><div class=\"ds-led-step\"><span class=\"ds-dot-off ds-dot-100\"></span><span>100%</span></div></div>",
+      "css": ".ds-led-ramp { display: inline-flex; gap: 14px; padding: 12px 16px; border-radius: 10px; background: #04070d; border: 1px solid #162235; font-family: system-ui, sans-serif; font-size: 11px; color: #94a3b8; } .ds-led-step { display: flex; flex-direction: column; align-items: center; gap: 6px; } .ds-dot-off { width: 14px; height: 14px; border-radius: 9999px; background: #101a2a; border: 1px solid #162235; } .ds-dot-25 { background: #075985; border-color: #0284c7; box-shadow: 0 0 2px rgba(7, 89, 133, 0.5); } .ds-dot-50 { background: #0284c7; border-color: #38bdf8; box-shadow: 0 0 4px rgba(2, 132, 199, 0.65); } .ds-dot-75 { background: #38bdf8; border-color: #7dd3fc; box-shadow: 0 0 6px rgba(14, 165, 233, 0.8); } .ds-dot-100 { background: #60d5ff; border-color: #a5ecff; box-shadow: 0 0 8px #0ea5e9, 0 0 16px rgba(56, 189, 248, 0.65); }"
+    },
+    {
+      "name": "Message Slot Row (Idle)",
+      "kind": "card",
+      "refersTo": "slot-row",
+      "description": "Unselected message slot summary in the 8-slot left column.",
+      "html": "<button type=\"button\" class=\"ds-slot-row\"><span class=\"ds-slot-main\"><span class=\"ds-slot-idx\">2</span><span class=\"ds-slot-text\">Hello from AwAUI</span></span><span class=\"ds-slot-meta\"><span class=\"ds-slot-chip\">S4</span><span class=\"ds-slot-chip\">Left</span></span></button>",
+      "css": ".ds-slot-row { width: 296px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border, #27272a); background: transparent; color: var(--foreground, #fafafa); font-family: system-ui, sans-serif; font-size: 12px; cursor: pointer; text-align: left; } .ds-slot-row:hover { border-color: #38bdf8; } .ds-slot-row:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; } .ds-slot-row:active { background: rgba(56, 189, 248, 0.08); } .ds-slot-main { display: flex; align-items: center; gap: 8px; min-width: 0; } .ds-slot-idx { padding: 1px 6px; border-radius: 6px; background: var(--secondary, #27272a); font-size: 11px; font-weight: 600; } .ds-slot-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-slot-meta { display: flex; gap: 4px; } .ds-slot-chip { padding: 1px 6px; border-radius: 6px; border: 1px solid var(--border, #27272a); font-size: 11px; font-weight: 500; }"
+    },
+    {
+      "name": "Message Slot Row (Active)",
+      "kind": "card",
+      "refersTo": "slot-row-active",
+      "description": "Currently selected slot highlighted with Signal Sky border and Active Wash tint.",
+      "html": "<button type=\"button\" class=\"ds-slot-row-active\"><span class=\"ds-slot-active-main\"><span class=\"ds-slot-active-idx\">1</span><span class=\"ds-slot-active-text\">IT WORKS!</span></span><span class=\"ds-slot-active-meta\"><span class=\"ds-slot-chip-flash\">F</span><span class=\"ds-slot-active-chip\">S5</span><span class=\"ds-slot-active-chip\">Left</span></span></button>",
+      "css": ".ds-slot-row-active { width: 296px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 11px; border-radius: 8px; border: 1px solid #38bdf8; background: rgba(56, 189, 248, 0.12); color: var(--foreground, #fafafa); font-family: system-ui, sans-serif; font-size: 12px; cursor: pointer; text-align: left; } .ds-slot-row-active:hover { background: rgba(56, 189, 248, 0.18); } .ds-slot-row-active:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; } .ds-slot-row-active:active { background: rgba(56, 189, 248, 0.22); } .ds-slot-active-main { display: flex; align-items: center; gap: 8px; min-width: 0; } .ds-slot-active-idx { padding: 1px 6px; border-radius: 6px; background: var(--primary, #fafafa); color: var(--primary-foreground, #18181b); font-size: 11px; font-weight: 600; } .ds-slot-active-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-slot-active-meta { display: flex; gap: 4px; } .ds-slot-active-chip { padding: 1px 6px; border-radius: 6px; border: 1px solid var(--border, #27272a); font-size: 11px; font-weight: 500; } .ds-slot-chip-flash { padding: 1px 6px; border-radius: 6px; background: var(--destructive, #dc2626); color: #fff; font-size: 11px; font-weight: 600; }"
+    },
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "btn-icon",
+      "description": "Primary upload action in the bottom transfer bar using 15px inline Lucide SVG.",
+      "html": "<button type=\"button\" class=\"ds-btn-send\"><svg class=\"ds-btn-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Send to Badge</span></button>",
+      "css": ".ds-btn-send { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid transparent; background: var(--primary, #fafafa); color: var(--primary-foreground, #18181b); font-family: system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; } .ds-btn-send:hover { opacity: 0.9; } .ds-btn-send:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; } .ds-btn-send:active { opacity: 0.8; } .ds-btn-svg { width: 15px; height: 15px; }"
+    },
+    {
+      "name": "Outline Utility Button",
+      "kind": "button",
+      "refersTo": "btn-icon",
+      "description": "Secondary header and segmented mode/speed control button with hairline border.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\"><svg class=\"ds-btn-o-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z\"/></svg><span>Load</span></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--border, #27272a); background: transparent; color: var(--foreground, #fafafa); font-family: system-ui, sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; } .ds-btn-outline:hover { background: var(--muted, #27272a); } .ds-btn-outline:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; } .ds-btn-outline:active { opacity: 0.85; } .ds-btn-o-svg { width: 15px; height: 15px; }"
+    },
+    {
+      "name": "Metadata Chip Set",
+      "kind": "chip",
+      "refersTo": "slot-row",
+      "description": "Compact status badges indicating speed, mode, and PC-only Flash state.",
+      "html": "<div class=\"ds-chip-group\"><span class=\"ds-chip-flash\">F</span><span class=\"ds-chip-outline\">S5</span><span class=\"ds-chip-outline\">Left</span><span class=\"ds-chip-outline\">7×24 Preview</span></div>",
+      "css": ".ds-chip-group { display: inline-flex; align-items: center; gap: 6px; font-family: system-ui, sans-serif; font-size: 11px; } .ds-chip-outline { padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border, #27272a); color: var(--foreground, #fafafa); font-weight: 500; } .ds-chip-flash { padding: 2px 7px; border-radius: 6px; background: var(--destructive, #dc2626); color: #fff; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Hardware Workbench",
+    "overview": "Calm, matte instrument chrome steps back so one lit piece of hardware owns the room. Controls are quiet, flat, and neatly boxed like tools lined up on an ESD mat; only the 7×24 badge itself casts light or depth.\n\nThe desktop shell inherits its neutral surface, text, border, and destructive semantics from `AwAUI.Shadcn` (`new-york` v4, defaulting to dark mode with a light-mode toggle via the root `.dark` class). Local styling in [Styles/app.css](Styles/app.css) stays deliberately tight—defining only the physical badge housing, recessed LED well, four-step emissive blue diode ramp, active slot highlight, and icon sizing.",
+    "keyCharacteristics": [
+      "Dark-first instrument shell (`AwAUI.Shadcn` `new-york` v4) with a one-click light-mode toggle.",
+      "One focal light source: a realistic 7×24 blue dot-matrix bezel (`168` circular LEDs) rendered inside a shadowed, recessed casing.",
+      "Dense, single-window workbench layout (`1100 × 940`, minimum `960 × 760`) showing ports, live preview, all 8 slots, slot editor, and upload progress with zero tab switching.",
+      "Hairline-bordered controls and compact segmented `ButtonGroup` selectors rather than nested dialogs or decorative cards."
+    ],
+    "rules": [
+      {
+        "name": "The One Light Source Rule",
+        "body": "Emissive cyan-blue glow (`#60d5ff` → `#075985`) belongs solely to active LED pixels and the selected slot edge (`#38bdf8`). Never add glowing buttons, neon cards, or decorative gradients to surrounding chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unlit Grid Rule",
+        "body": "Inactive LED dots never disappear into the cavity—keep them visible in Unlit Socket (`#101a2a`) framed by Recess Edge (`#162235`) so the physical 7×24 resolution stays legible even when text is blank or flashing off.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Surroundings Rule",
+        "body": "Keep cards, toolbars, slot rows, and the upload bar completely shadow-free (aside from `AwAUI.Shadcn` defaults). Elevated drop shadows and outer glows belong strictly on `.badge-bezel` and lit `.led-dot` elements.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do restrict emissive cyan-blue glow shadows (`#60d5ff` → `#075985`) to lit LED dots and the active slot row highlight (`#38bdf8`).",
+      "Do keep unlit LED dots visible in `#101a2a` with a `#162235` border so the 7×24 matrix geometry always reads clearly.",
+      "Do rely on `AwAUI.Shadcn` semantic tokens (`--background`, `--card`, `--border`, `--muted-foreground`, `--destructive`) so dark and light mode stay synchronized.",
+      "Do preserve compact `ButtonGroup` segments for discrete hardware settings (`Left`/`Right`/`Up`/`Down`/`Freeze`, Speed `1`–`8`, Brightness `100%`–`25%`).",
+      "Do pair preview-only or hardware-caveat controls with concise inline captions or alerts (`Brightness preview only`, PC-only Flash, `Freeze` ~3 s hold in loop, non-Latin `?` mapping).",
+      "Do keep `15px × 15px` sizing (`.btn-icon`) on inline Lucide button icons for crisp visual weight beside `12px`–`14px` labels."
+    ],
+    "donts": [
+      "Don't add glowing borders, neon fills, or decorative gradients to header buttons, cards, or the upload bar—the badge preview is the single light source.",
+      "Don't hardcode dark-only surface hex colors onto UI chrome outside `.badge-bezel`, `.badge-screen`, and `.led-dot`, or the light-mode toggle breaks.",
+      "Don't drop the top-level `overflow-hidden` / inner `min-h-0 overflow-y-auto` scroll split and let the upload bar or preview scroll off screen.",
+      "Don't hide empty slots behind collapsible panels or tabs—all 8 slots (`1`–`8`) stay scannable together in the left column."
+    ]
+  }
+}
