@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+}
+
+.badge-bezel {
+  background: linear-gradient(180deg, #10151f 0%, #090d14 100%);
+  border: 2px solid #263244;
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.badge-screen {
+  background: #04070d;
+  border: 1px solid #162235;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.led-row {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  justify-content: center;
+}
+
+.led-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: #101a2a;
+  border: 1px solid #162235;
+}
+
+.led-on-100 {
+  background-color: #60d5ff;
+  border-color: #a5ecff;
+  box-shadow: 0 0 8px #0ea5e9, 0 0 16px rgba(56, 189, 248, 0.65);
+}
+
+.led-on-75 {
+  background-color: #38bdf8;
+  border-color: #7dd3fc;
+  box-shadow: 0 0 6px rgba(14, 165, 233, 0.8);
+}
+
+.led-on-50 {
+  background-color: #0284c7;
+  border-color: #38bdf8;
+  box-shadow: 0 0 4px rgba(2, 132, 199, 0.65);
+}
+
+.led-on-25 {
+  background-color: #075985;
+  border-color: #0284c7;
+  box-shadow: 0 0 2px rgba(7, 89, 133, 0.5);
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: transparent;
+}
+
+.slot-row-active {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+.btn-icon {
+  width: 15px;
+  height: 15px;
+}
