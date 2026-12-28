@@ -58,7 +58,7 @@ public static class ScrollModeExtensions
 public sealed record BadgeMessage(
     int Slot,
     string Text,
-    int Speed = 4,
+    int Speed = 3,
     ScrollMode Mode = ScrollMode.Left,
     bool Flash = false);
 

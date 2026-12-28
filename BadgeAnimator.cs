@@ -97,6 +97,8 @@ public sealed class BadgeAnimator
             _cachedCols = Font5x7.RenderColumns(msg.Text);
             _step = advance ? 0 : InitialStepForMode(msg.Mode, _cachedCols.Length);
             _seedVisibleOnNextFrame = false;
+            _blinkTick = 0;
+            FlashVisible = true;
         }
         else if (_seedVisibleOnNextFrame)
         {

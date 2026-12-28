@@ -27,12 +27,19 @@ public static class Program
 
     private static Bitmap? LoadWindowIcon()
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("LcdScroller.Assets.app.png");
-        if (stream is null)
-            return null;
+        try
+        {
+            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("LcdScroller.Assets.app.png");
+            if (stream is null)
+                return null;
 
-        using var ms = new MemoryStream();
-        stream.CopyTo(ms);
-        return PngCodec.Decode(ms.ToArray());
+            using var ms = new MemoryStream();
+            stream.CopyTo(ms);
+            return PngCodec.Decode(ms.ToArray());
+        }
+        catch
+        {
+            return null;
+        }
     }
 }
