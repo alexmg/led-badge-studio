@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>LcdScroller</RootNamespace>
+    <RootNamespace>LedBadgeStudio</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AwAUIMarkupBuiltInNamespaces>none</AwAUIMarkupBuiltInNamespaces>
@@ -11,7 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Assets\app.png" LogicalName="LcdScroller.Assets.app.png" />
+    <EmbeddedResource Include="Assets\app.png" LogicalName="LedBadgeStudio.Assets.app.png" />
   </ItemGroup>
 
   <ItemGroup>

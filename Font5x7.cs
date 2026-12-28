@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace LcdScroller;
+namespace LedBadgeStudio;
 
 /// <summary>
 /// 5x7 dot-matrix font (5 column bytes per glyph, bit 0 = top row, bit 6 = bottom row)

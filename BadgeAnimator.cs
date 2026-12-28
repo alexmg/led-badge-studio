@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace LcdScroller;
+namespace LedBadgeStudio;
 
 /// <summary>
 /// Produces live 7x24 dot-matrix preview frames matching the badge's modes, speeds, and flash flag.

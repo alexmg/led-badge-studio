@@ -4,7 +4,7 @@ using System.IO;
 using System.Text;
 using System.Text.Json;
 
-namespace LcdScroller;
+namespace LedBadgeStudio;
 
 public static class BadgeStorage
 {

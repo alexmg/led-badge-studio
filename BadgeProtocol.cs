@@ -8,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Win32;
 
-namespace LcdScroller;
+namespace LedBadgeStudio;
 
 /// <summary>
 /// Implements the exact wire protocol extracted from SeBadge.exe (Ver 2.00)

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace LcdScroller;
+namespace LedBadgeStudio;
 
 public enum ScrollMode
 {

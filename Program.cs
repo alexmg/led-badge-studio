@@ -6,7 +6,7 @@ using AwAUI.Graphics;
 using AwAUI.Imaging;
 using AwAUI.Shadcn;
 
-namespace LcdScroller;
+namespace LedBadgeStudio;
 
 public static class Program
 {
@@ -29,7 +29,7 @@ public static class Program
     {
         try
         {
-            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("LcdScroller.Assets.app.png");
+            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("LedBadgeStudio.Assets.app.png");
             if (stream is null)
                 return null;
 
