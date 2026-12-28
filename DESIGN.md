@@ -117,7 +117,7 @@ The desktop shell inherits its neutral surface, text, border, and destructive se
 **Key Characteristics:**
 - Dark-first instrument shell (`AwAUI.Shadcn` `new-york` v4) with a one-click light-mode toggle.
 - One focal light source: a realistic 7×24 blue dot-matrix bezel (`168` circular LEDs) rendered inside a shadowed, recessed casing.
-- Dense, single-window workbench layout (`1100 × 940`, minimum `960 × 760`) showing ports, live preview, all 8 slots, slot editor, and upload progress with zero tab switching.
+- Dense, single-window workbench layout (`1100 × 780`, minimum `960 × 760`) showing ports, live preview, all 8 slots, slot editor, and upload progress with zero tab switching.
 - Hairline-bordered controls and compact segmented `ButtonGroup` selectors rather than nested dialogs or decorative cards.
 
 ## Colors
@@ -163,7 +163,7 @@ Surface chrome, typography, buttons, alerts, switches, and error states consume 
 
 ## Layout
 
-The application ships as a single non-scrolling desktop window (`1100 × 940`, minimum `960 × 760`, titled `LED Badge Studio — 7×24`) with `12px` outer padding (`p-3`), `10px` vertical gaps between stacked bands (`gap-2.5`), and `overflow-hidden` at the root so all 8 slots and the full slot editor remain visible simultaneously even at `960 × 760`.
+The application ships as a single non-scrolling desktop window (`1100 × 780`, minimum `960 × 760`, titled `LED Badge Studio — 7×24`) with `12px` outer padding (`p-3`), `10px` vertical gaps between stacked bands (`gap-2.5`), and `overflow-hidden` at the root so all 8 slots and the full slot editor remain visible simultaneously even at `960 × 760`.
 
 1. **Top Header Band:** Horizontal row pairing title/subtitle on the left with a `224px` (`w-56`) COM port `Select` (`SelectSize.Sm`), `32px` refresh icon button (`ButtonSize.IconSm`), `Load` / `Save` outline buttons (`ButtonSize.Sm`, with `Folder` and `Save` icons), and `32px` theme toggle icon button (`8px` gap). All 5 header controls align flush on a single `32px` centerline.
 2. **Live Preview Band:** Full-width `Card` (`py-2`, `gap-1.5`) containing a split toolbar (`7×24 Preview` badge + caption left; `Loop all` switch, `100%/75%/50%/25%` brightness `ButtonGroup`, and `Play/Pause` button right) above the centered hardware bezel and concise hardware note (`ENTER · UP`).

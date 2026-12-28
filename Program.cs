@@ -19,7 +19,7 @@ public static class Program
             .Run<MainPage>(args, window =>
             {
                 window.Title = "LED Badge Studio — 7×24";
-                window.Size = new Size(1100, 940);
+                window.Size = new Size(1100, 780);
                 window.MinWidth = 960;
                 window.MinHeight = 760;
                 window.Icon = LoadWindowIcon();
