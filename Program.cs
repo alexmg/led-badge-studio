@@ -1,5 +1,9 @@
+using System.IO;
+using System.Reflection;
 using AwAUI;
 using AwAUI.Desktop;
+using AwAUI.Graphics;
+using AwAUI.Imaging;
 using AwAUI.Shadcn;
 
 namespace LcdScroller;
@@ -18,5 +22,17 @@ public static class Program
                 window.Size = new Size(1100, 940);
                 window.MinWidth = 960;
                 window.MinHeight = 760;
+                window.Icon = LoadWindowIcon();
             });
+
+    private static Bitmap? LoadWindowIcon()
+    {
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("LcdScroller.Assets.app.png");
+        if (stream is null)
+            return null;
+
+        using var ms = new MemoryStream();
+        stream.CopyTo(ms);
+        return PngCodec.Decode(ms.ToArray());
+    }
 }

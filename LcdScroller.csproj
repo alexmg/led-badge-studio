@@ -7,7 +7,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AwAUIMarkupBuiltInNamespaces>none</AwAUIMarkupBuiltInNamespaces>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\app.png" LogicalName="LcdScroller.Assets.app.png" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- 桌面应用入口：AwAUI 运行时、标准控件与主题，加 Windows / macOS / Linux 后端（构建时只保留目标平台） -->
