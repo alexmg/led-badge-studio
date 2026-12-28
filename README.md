@@ -2,6 +2,8 @@
 
 Cross-platform AwAUI desktop utility for programming the 7×24 USB Rechargeable LED Scrolling Badge (Silicon Labs CP2102, `VID_10C4&PID_EA60`).
 
+![LED Badge Studio](docs/led-badge-studio.png)
+
 ## Why
 
 The badge ships with a legacy Windows utility (`SeBadge.exe` v2.00) that depends on `MSCOMM32.OCX` and a CD installer. LED Badge Studio speaks the same `1200`-baud serial protocol directly over `System.IO.Ports`, adds a live 7×24 preview using a 5×7 bitmap font, and saves/loads both `.json` and legacy `MESSAGE.TXT` presets.
