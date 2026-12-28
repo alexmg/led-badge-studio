@@ -55,15 +55,15 @@ rounded:
   bezel: "16px"
   dot: "9999px"
 spacing:
-  led-gap: "5px"
+  led-gap: "4px"
   tight: "6px"
   control-gap: "8px"
   row-gap: "10px"
-  panel-gap: "12px"
-  window-pad: "16px"
-  bezel-pad: "14px 20px"
-  screen-pad: "10px 14px"
-  row-pad: "7px 11px"
+  panel-gap: "10px"
+  window-pad: "12px"
+  bezel-pad: "10px 16px"
+  screen-pad: "8px 12px"
+  row-pad: "4px 10px"
 components:
   badge-bezel:
     backgroundColor: "{colors.chassis-slate}"
@@ -76,23 +76,23 @@ components:
   led-dot:
     backgroundColor: "{colors.unlit-socket}"
     rounded: "{rounded.dot}"
-    size: "14px"
+    size: "11px"
   led-dot-100:
     backgroundColor: "{colors.phosphor-cyan}"
     rounded: "{rounded.dot}"
-    size: "14px"
+    size: "11px"
   led-dot-75:
     backgroundColor: "{colors.signal-sky}"
     rounded: "{rounded.dot}"
-    size: "14px"
+    size: "11px"
   led-dot-50:
     backgroundColor: "{colors.cobalt-mid}"
     rounded: "{rounded.dot}"
-    size: "14px"
+    size: "11px"
   led-dot-25:
     backgroundColor: "{colors.dim-diode}"
     rounded: "{rounded.dot}"
-    size: "14px"
+    size: "11px"
   slot-row:
     rounded: "{rounded.row}"
     padding: "{spacing.row-pad}"
@@ -163,19 +163,19 @@ Surface chrome, typography, buttons, alerts, switches, and error states consume 
 
 ## Layout
 
-The application ships as a single non-scrolling desktop window (`1100 × 940`, minimum `960 × 760`, titled `LED Badge Studio — 7×24`) with `16px` outer padding (`p-4`), `12px` vertical gaps between stacked bands (`gap-3`), and `overflow-hidden` at the root so only the slot list and editor panels scroll internally if the window is resized below its natural height (`min-h-0 overflow-y-auto`).
+The application ships as a single non-scrolling desktop window (`1100 × 940`, minimum `960 × 760`, titled `LED Badge Studio — 7×24`) with `12px` outer padding (`p-3`), `10px` vertical gaps between stacked bands (`gap-2.5`), and `overflow-hidden` at the root so all 8 slots and the full slot editor remain visible simultaneously even at `960 × 760`.
 
-1. **Top Header Band:** Horizontal row pairing title/subtitle on the left with a `208px` (`w-52`) COM port `Select`, refresh icon button, `Load` / `Save` outline buttons, and theme toggle icon button (`8px` gap).
-2. **Live Preview Band:** Full-width `Card` (`py-3`, `gap-2.5`) containing a split toolbar (`7×24 Preview` badge + caption left; `Loop active` switch, `100%/75%/50%/25%` brightness `ButtonGroup`, and `Play/Pause` button right) above the centered hardware bezel.
-3. **Main Editor Grid:** Flexible horizontal split (`flex flex-1 gap-3 min-h-0`) with a fixed `356px` (`.slot-list-panel`) left slot-list `Card` and a flexible right slot-editor `Card`. Inside the preview cavity, `7` rows of `24` circular `14px` dots sit on a `5px` row and column pitch (`10px 14px` screen padding, `14px 20px` bezel padding).
-4. **Bottom Upload Band:** Full-width compact `Card` (`py-2.5`, `gap-4`) pairing the flexible status/progress column (`gap-1.5`) with the right-aligned `Cancel` (when active) and `Send to Badge` buttons.
+1. **Top Header Band:** Horizontal row pairing title/subtitle on the left with a `224px` (`w-56`) COM port `Select` (`SelectSize.Sm`), `32px` refresh icon button (`ButtonSize.IconSm`), `Load` / `Save` outline buttons (`ButtonSize.Sm`, with `Folder` and `Save` icons), and `32px` theme toggle icon button (`8px` gap). All 5 header controls align flush on a single `32px` centerline.
+2. **Live Preview Band:** Full-width `Card` (`py-2`, `gap-1.5`) containing a split toolbar (`7×24 Preview` badge + caption left; `Loop all` switch, `100%/75%/50%/25%` brightness `ButtonGroup`, and `Play/Pause` button right) above the centered hardware bezel and concise hardware note (`ENTER · UP`).
+3. **Main Editor Grid:** Flexible horizontal split (`flex flex-1 gap-2.5 min-h-0`) with a fixed `356px` (`.slot-list-panel`) left slot-list `Card` and a flexible right slot-editor `Card`. Inside the preview cavity, `7` rows of `24` circular `11px` dots sit on a `4px` row and column pitch (`8px 12px` screen padding, `10px 16px` bezel padding).
+4. **Bottom Upload Band:** Full-width compact `Card` (`py-2`, `gap-4`) pairing the flexible status/progress column (`gap-1.5`, up to 2 wrapped status lines with `title` tooltip, `Unsent`/`Synced` badge, ETA readout) with right-aligned `Undo`, conditional confirmation actions (`Go to slot N`, `Cancel`, `Send anyway`/`Upload blank`), `Cancel` (during upload), and primary `Send to Badge` button.
 
 ## Elevation & Depth
 
 All surrounding workbench controls use flat tonal layering with crisp `1px` borders (`--border`) supplied by `AwAUI.Shadcn`. Depth and luminance are reserved exclusively for the centered badge housing and its illuminated pixels.
 
 **Shadow Vocabulary:**
-- `bezel-lift`: `0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08)` — grounds the molded badge bezel off the flat card plane with a deep drop shadow and faint top-edge specular lip.
+- `bezel-lift`: `0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08)` in dark mode and softer `0 6px 18px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08)` in light mode — grounds the molded badge bezel without casting a muddy halo on light cards.
 - `led-glow-100`: `0 0 8px #0ea5e9, 0 0 16px rgba(56, 189, 248, 0.65)` — full-power cyan phosphor halo around `100%` lit LEDs.
 - `led-glow-75`: `0 0 6px rgba(14, 165, 233, 0.8)` — moderated halo at `75%` simulated brightness.
 - `led-glow-50`: `0 0 4px rgba(2, 132, 199, 0.65)` — tight glow at `50%` simulated brightness.
@@ -189,19 +189,19 @@ All surrounding workbench controls use flat tonal layering with crisp `1px` bord
 Corner radii tighten progressively from outer hardware enclosure to inner micro-elements:
 - **Molded bezel:** `16px` radius with a `2px` solid **Bezel Seam** (`#263244`) rim.
 - **Recessed matrix screen:** `10px` radius with a `1px` solid **Recess Edge** (`#162235`) border.
-- **Message slot rows:** `8px` radius with a `1px` solid border (`var(--border)` idle, `#38bdf8` active in dark mode / `#0284c7` active in light mode).
-- **Inline toggle boxes** (such as the PC-only Flash row): `6px` radius (`rounded-md`) with `1px` `border-border` and `10px 12px` padding.
-- **LED dots:** Perfect circles (`9999px` radius, `14px × 14px`) with a `1px` border.
+- **Message slot rows:** `8px` radius with `4px 10px` padding and a `1px` solid border (`var(--border)` idle, `#38bdf8` active in dark mode / `#0284c7` active in light mode).
+- **Inline toggle boxes** (such as the PC-only Flash row): `6px` radius (`rounded-md`) with `1px` `border-border` and `8px 12px` padding.
+- **LED dots:** Perfect circles (`9999px` radius, `11px × 11px`) with a `1px` border.
 - **Standard UI controls:** `AwAUI.Shadcn` `new-york` defaults for cards, buttons, badges, inputs, switches, selects, alerts, and progress bars.
 
 ## Components
 
-- **Header Bar:** Compact instrument strip with left-aligned title stack and right-aligned connection/file/theme controls (`w-52` port selector, `ButtonSize.Icon` refresh and theme toggles, `ButtonSize.Sm` Load/Save). Disabled during active serial uploads except theme toggle.
-- **Live 7×24 Badge Preview (Signature Component):** Molded dark gradient bezel (`#10151f` → `#090d14`, `14px 20px` padding, `16px` radius) housing a recessed screen (`#04070d`, `10px 14px` padding, `10px` radius) with `168` circular `14px` LED dots on a `5px` pitch. Lit diodes step cleanly across `100%`, `75%`, `50%`, and `25%` brightness classes (`led-on-100` to `led-on-25`) driven by a `ButtonGroup` and caption noting `Brightness preview only`.
-- **Message Slot Row:** Selectable `8px`-rounded horizontal row (`7px 11px` padding, `10px` gap) displaying a slot index `Badge` (`Default` active / `Secondary` idle), truncated single-line text (`(empty)` in muted foreground when blank), optional `Destructive` `?` non-Latin badge, optional amber outline `F` flash badge (`.flash-badge`), `S{speed}` outline badge, and scroll-mode outline badge. Active state swaps border to `#38bdf8` (`rgba(56, 189, 248, 0.12)` fill) in dark mode and `#0284c7` (`rgba(2, 132, 199, 0.10)` fill) in light mode.
-- **Slot Editor Controls:** Vertical form stack (`gap-3`) featuring a multiline `Textarea` (`min-h-20`, capped at `255` chars, live character counter badge turning `Destructive` at `≥240`), segmented `ButtonGroup` selectors for Scroll Mode (`Left`, `Right`, `Up`, `Down`, `Freeze` with matching Lucide chevrons and `Circle`) and Speed (`1`–`8`), a hairline-bordered Flash `Switch` row clarifying PC-only behavior, and bottom `Copy to slot N` / `Clear slot` actions.
-- **Bottom Upload Bar:** Persistent footer card uniting status messaging (error-tinted with `text-destructive` when failed, optional `Unsent` badge), percentage + byte counter (`{bytes} / 2197 B` plus live ETA during upload), horizontal `Progress` bar, conditional `Cancel` outline button during transfers, and primary `Send to Badge` button (showing a `14px` `Spinner` and `Sending...` while active, `ArrowRight` when idle).
-- **Icons:** Inline Lucide SVG documents sized consistently at `15px × 15px` (`.btn-icon`). Upload spinner uses `14px × 14px` (`size-3.5`).
+- **Header Bar:** Compact instrument strip with left-aligned `role="heading"` title stack and right-aligned `32px`-aligned connection/file/theme controls (`w-56` port selector, `ButtonSize.IconSm` refresh and theme toggles using a smooth cubic-bezier `MoonIcon` in light mode, `ButtonSize.Sm` Load/Save with `Folder`/`Save` icons). Disabled during active serial uploads except theme toggle.
+- **Live 7×24 Badge Preview (Signature Component):** Molded dark gradient bezel (`#10151f` → `#090d14`, `10px 16px` padding, `16px` radius) housing a recessed screen (`#04070d`, `8px 12px` padding, `10px` radius) with `168` circular `11px` LED dots on a `4px` pitch. Lit diodes step cleanly across `100%`, `75%`, `50%`, and `25%` brightness classes (`led-on-100` to `led-on-25`) driven by a `ButtonGroup` and hardware note below (`ENTER · UP`).
+- **Message Slot Row:** Selectable `8px`-rounded horizontal row (`4px 10px` padding, `10px` gap) displaying a slot index `Badge` (`Default` active / `Secondary` idle), optional `6px` cyan `.slot-playing-dot` when `Loop all` is showing another row, truncated single-line text (`(empty)` in `#475569` on light active rows / muted foreground elsewhere), optional `Destructive` `?` non-Latin badge, optional amber outline `F` flash badge (`.flash-badge`), `S{speed}` outline badge, and scroll-mode outline badge. Active state swaps border to `#38bdf8` (`rgba(56, 189, 248, 0.12)` fill) in dark mode and `#0284c7` (`rgba(2, 132, 199, 0.10)` fill) in light mode. Header includes inline `Clear all` confirmation (`[Cancel] [Confirm]`).
+- **Slot Editor Controls:** Vertical form stack (`gap-2`) featuring a `resize-none` multiline `Textarea` (`min-h-14 max-h-28`, capped at `255` chars, live character counter badge turning `Destructive` at `≥240`), segmented `ButtonGroup` selectors for Scroll Mode (`Left`, `Right`, `Up`, `Down`, `Freeze` with matching Lucide chevrons and `Square`) and Speed (`1`–`8`), a hairline-bordered Flash `Switch` row clarifying PC-only behavior, `Copy to slot N` / `Overwrite slot N` + `Clear slot` (`Trash2`, disabled when blank/default), and a muted single-line keyboard shortcut legend.
+- **Bottom Upload Bar:** Persistent footer card uniting status messaging (up to 2 wrapped lines with `title` tooltip, `role="status"`/`role="alert"`, amber `.status-warning` for confirmations/cancels, optional `Unsent` or cyan `.synced-badge` `Synced` badge), percentage + byte counter (`{bytes} / 2197 B` plus live ETA during upload), horizontal `Progress` bar (`aria-label="Badge upload progress"`), 10-step `Undo` button with tooltip, inline `PendingSendConfirm` actions (`Go to slot N`, `Cancel`, `Send anyway`/`Upload blank`), conditional `Cancel` outline button during transfers, and primary `Send to Badge` button (showing a `14px` `Spinner` and `Sending...` while active, `ArrowRight` when idle).
+- **Icons & App Icon:** Inline Lucide SVG documents sized consistently at `15px × 15px` (`.btn-icon`, `aria-hidden="true"`). Upload spinner uses `14px × 14px` (`size-3.5`). Application icon lives in [Assets/app.svg](Assets/app.svg), [Assets/app.png](Assets/app.png), and multi-resolution [Assets/app.ico](Assets/app.ico) (embedded `7×9` glowing blue dot-matrix trailing chevron inside a chamfered dark hardware casing).
 
 ## Do's and Don'ts
 

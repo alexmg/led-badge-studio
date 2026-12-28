@@ -6,6 +6,8 @@
 
 web
 
+*(Schema value retained for Impeccable tooling; the shipped app is a native AwAUI desktop `WinExe`.)*
+
 ## Users
 
 The owner personally, managing their own 7×24 USB Rechargeable LED Scrolling Badge (Silicon Labs CP2102). Opened directly when updating scrolling messages, testing timing/modes before uploading, or saving/reloading presets.
