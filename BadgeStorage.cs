@@ -16,7 +16,7 @@ public static class BadgeStorage
 
     public static string DefaultPresetsPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "LcdScroller",
+        "LedBadgeStudio",
         "messages.json");
 
     public static List<BadgeMessage> CreateDefaults() =>

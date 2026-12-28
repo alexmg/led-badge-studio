@@ -33,7 +33,7 @@ Speaks the exact `SeBadge.exe` v2.00 wire protocol directly over `System.IO.Port
 - **Cross-platform:** Maintaining cross-platform desktop support (Windows, macOS, Linux via AwAUI) is desirable, though not a hard blocker. CP210x auto-detection uses the Windows registry and falls back to plain serial port enumeration elsewhere.
 - **Wire protocol & compatibility:** Must preserve the exact `SeBadge.exe` v2.00 framing (`"Hello"` handshake, 16-byte header, 8 × 256-byte ISO-8859-1 remapped payloads, 128-byte zero trailer) and legacy `MESSAGE.TXT` CSV import/export compatibility.
 - **Message slots:** 8 slots, up to 255 ISO-8859-1 Latin characters each (non-Latin characters cannot be encoded on the badge and map to `?`), modes `Left`/`Right`/`Up`/`Down`/`Freeze`, speed `1–8`, and PC-only `Flash` toggle (cannot be set from the badge's back buttons).
-- **Persistence:** Auto-saves to `%AppData%\LcdScroller\messages.json` and supports loading/saving `.json` and legacy `MESSAGE.TXT` presets.
+- **Persistence:** Auto-saves to `%AppData%\LedBadgeStudio\messages.json` and supports loading/saving `.json` and legacy `MESSAGE.TXT` presets.
 - **Current working UI:** Single desktop window (`LED Badge Studio — 7×24`) with port picker, live preview controls (loop preview, brightness preview, play/pause), 8-slot list, slot editor, copy-to-next/clear actions, and bottom upload bar.
 - **Non-requirements:** No NativeAOT requirement, no naming or branding constraints, and no specific accessibility standard requirements.
 
